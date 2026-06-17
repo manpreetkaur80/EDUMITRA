@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask Your Career Guide</title>
+    <link rel="stylesheet" href="ai_chatbot_main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+        <!-- Header & Navigation -->
+        <nav class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/128/5935/5935473.png" alt="Edumitra Logo">
+                <span class="logo-text">EDUMITRA</span>
+            </a>
+            <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="quiz.html">Aptitude Quiz</a></li>
+                <li><a href="courses.html">Explore Courses</a></li>
+                <li><a href="colleges.html">Explore Colleges</a></li>
+                <li><a href="reverse.html">Explore Careers</a></li>
+                <li><a href="ai_chatbot.html">AI Recommendation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="chat-container">
+        <!-- Background Pattern -->
+        <div class="background-pattern">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                        <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#3d405b" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+
+        <!-- Header -->
+        <header class="chat-header">
+            <div class="header-content">
+                <button class="back-button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m12 19-7-7 7-7"/>
+                        <path d="M19 12H5"/>
+                    </svg>
+                </button>
+                
+                <div class="header-info">
+                    <div class="header-avatar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                        </svg>
+                    </div>
+                    <div class="header-text">
+                        <h1>Ask Your Career Guide</h1>
+                        <p>Your personal AI career advisor</p>
+                    </div>
+                </div>
+                
+                <div class="header-spacer"></div>
+            </div>
+        </header>
+
+        <!-- Chat Messages Area -->
+        <div class="chat-messages" id="chatMessages">
+            <div class="messages-container">
+                <!-- Initial welcome message -->
+                <div class="message bot-message" data-message-id="1">
+                    <div class="message-content">
+                        <div class="bot-header">
+                            <div class="bot-avatar">🎓</div>
+                            <span class="bot-name">Career Guide</span>
+                        </div>
+                        <div class="message-bubble bot-bubble">
+                            <p>Hi there! 👋 I'm your Career Guide, here to help you explore amazing career paths and make informed decisions about your future. What would you like to know about today? ✨</p>
+                            <p class="message-time" id="initialTime"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suggested Prompts -->
+                <div class="suggested-prompts" id="suggestedPrompts">
+                    <p class="prompts-title">💡 Try asking me about:</p>
+                    <div class="prompts-grid">
+                        <button class="prompt-button" data-prompt="What career suits me after Commerce?">
+                            <span class="prompt-emoji">💼</span>
+                            <span class="prompt-text">What career suits me after Commerce?</span>
+                        </button>
+                        <button class="prompt-button" data-prompt="How do I become a designer?">
+                            <span class="prompt-emoji">🎨</span>
+                            <span class="prompt-text">How do I become a designer?</span>
+                        </button>
+                        <button class="prompt-button" data-prompt="Can I switch from Science to Arts?">
+                            <span class="prompt-emoji">🔄</span>
+                            <span class="prompt-text">Can I switch from Science to Arts?</span>
+                        </button>
+                        <button class="prompt-button" data-prompt="Show me careers with no entrance exam">
+                            <span class="prompt-emoji">🎯</span>
+                            <span class="prompt-text">Show me careers with no entrance exam</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Typing indicator (hidden by default) -->
+                <div class="message bot-message typing-indicator" id="typingIndicator" style="display: none;">
+                    <div class="message-content">
+                        <div class="bot-header">
+                            <div class="bot-avatar">🎓</div>
+                        </div>
+                        <div class="message-bubble bot-bubble typing-bubble">
+                            <div class="typing-dots">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Input -->
+        <div class="chat-input-container">
+            <div class="input-wrapper">
+                <div class="input-group">
+                    <div class="textarea-container">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="Type your question…" 
+                            rows="1"
+                        ></textarea>
+                        <button class="send-button" id="sendButton" disabled>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="m22 2-7 20-4-9-9-4Z"/>
+                                <path d="M22 2 11 13"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <button class="voice-button" title="Voice input">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" x2="12" y1="19" y2="22"/>
+                            <line x1="8" x2="16" y1="22" y2="22"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <p class="input-hint">Press Enter to send, Shift+Enter for new line</p>
+            </div>
+        </div>
+    </div>
+    <script src="ai_chatbot.js"></script>
+    <!-- <script src="scripts/chatbot.js"></script> -->
+    <script src="ai_chatbot_main.js"></script>
+    <script src="navbar.js"></script>
+</body>
+</html>

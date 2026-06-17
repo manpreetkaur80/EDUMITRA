@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Explorer & Stream Switch Simulator</title>
+    <style>
+        /* Color palette from coolors.co */
+        :root {
+            --cream: #F4F1DE;
+            --coral: #E07A5F;
+            --navy: #3D405B;
+            --sage: #81B29A;
+            --peach: #F2CC8F;
+        }
+        :root {
+    --color-cream: #F4F1DE;
+    --color-terra-cotta: #E07A5F;
+    --color-dark-blue: #3D405B;
+    --color-sage-green: #81B29A;
+    --color-light-orange: #F2CC8F;
+
+    --text-color-dark: #333;
+    --text-color-light: #fff;
+    --font-family: 'Poppins', Arial, sans-serif;
+}
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--peach) 100%);
+            color: var(--navy);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+/* navbar styles -> navbar.css */
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 0 40px;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--sage) 100%);
+        }
+
+        .header-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 16px;
+        }
+
+        .header p {
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            color: var(--navy);
+            opacity: 0.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            background: white;
+            border: 2px solid var(--sage);
+            color: var(--navy);
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav-tab:hover, .nav-tab.active {
+            background: var(--sage);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(129, 178, 154, 0.3);
+        }
+
+        /* Section Styling */
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 25px rgba(61, 64, 91, 0.1);
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            color: var(--navy);
+            opacity: 0.8;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Career Cards Grid */
+        .careers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .career-card {
+            background: var(--cream);
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 4px solid var(--coral);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .career-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(61, 64, 91, 0.15);
+            border-left-color: var(--sage);
+        }
+
+        .career-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .career-icon {
+            font-size: 2.5rem;
+            margin-right: 15px;
+        }
+
+        .career-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .career-salary {
+            background: var(--peach);
+            color: var(--navy);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .career-description {
+            color: var(--navy);
+            opacity: 0.8;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .career-requirements {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .requirement-tag {
+            background: white;
+            border: 1px solid var(--sage);
+            color: var(--navy);
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .career-cta {
+            background: linear-gradient(135deg, var(--sage), var(--navy));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .career-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(129, 178, 154, 0.4);
+        }
+
+        /* Career Roadmap Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(61, 64, 91, 0.8);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 800px;
+            max-height: 80vh;
+            width: 90%;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--navy);
+            background: var(--cream);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: var(--coral);
+            color: white;
+        }
+
+        /* Roadmap Flowchart */
+        .roadmap-flowchart {
+            background: var(--cream);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .roadmap-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .roadmap-node {
+            background: var(--sage);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 10px;
+            min-width: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .roadmap-node:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(129, 178, 154, 0.3);
+        }
+
+        .roadmap-node.career {
+            background: var(--coral);
+        }
+
+        .roadmap-node.degree {
+            background: var(--peach);
+            color: var(--navy);
+        }
+
+        .roadmap-node.stream {
+            background: var(--navy);
+        }
+
+        .roadmap-arrow {
+            font-size: 24px;
+            color: var(--sage);
+            margin: 10px 0;
+        }
+
+        /* Stream Comparison */
+        .comparison-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stream-selector {
+            background: white;
+            border: 2px solid var(--sage);
+            color: var(--navy);
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .stream-selector:focus {
+            outline: none;
+            border-color: var(--coral);
+            box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.2);
+        }
+
+        .comparison-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 2px;
+            background: var(--sage);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .comparison-header {
+            background: var(--navy);
+            color: white;
+            padding: 15px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .comparison-cell {
+            background: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .comparison-cell.feature {
+            background: var(--cream);
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .comparison-cell.positive {
+            background: var(--sage);
+            color: white;
+        }
+
+        .comparison-cell.negative {
+            background: var(--coral);
+            color: white;
+        }
+
+        .comparison-cell.neutral {
+            background: var(--peach);
+            color: var(--navy);
+        }
+
+        /* Switch Impact Summary */
+        .impact-summary {
+            background: linear-gradient(135deg, var(--peach), var(--cream));
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 2px solid var(--coral);
+        }
+
+        .impact-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .impact-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .impact-point {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--sage);
+        }
+
+        .impact-point h4 {
+            color: var(--navy);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .impact-point p {
+            color: var(--navy);
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Filter Controls */
+        .filter-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 2px solid var(--sage);
+            color: var(--navy);
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--sage);
+            color: white;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .header {
+                padding: 40px 0 30px;
+            }
+
+            .section {
+                padding: 25px;
+            }
+
+            .careers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .nav-tab {
+                width: 90%;
+                max-width: 300px;
+                text-align: center;
+            }
+
+            .comparison-table {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .stream-selector {
+                width: 90%;
+                max-width: 300px;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+
+            .roadmap-node {
+                min-width: 150px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+        <!-- Header & Navigation -->
+        <nav class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/128/5935/5935473.png" alt="Edumitra Logo">
+                <span class="logo-text">EDUMITRA</span>
+            </a>
+            <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="quiz.html">Aptitude Quiz</a></li>
+                <li><a href="courses.html">Explore Courses</a></li>
+                <li><a href="colleges.html">Explore Colleges</a></li>
+                <li><a href="reverse.html">Explore Careers</a></li>
+                <li><a href="ai_chatbot.html">AI Recommendation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-icon">🎯</div>
+            <h1>Explore Careers & Compare Streams</h1>
+            <p>Start with your dream career or rethink your stream—your path is yours to shape</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="container">
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('career-explorer')">
+                Career Explorer
+            </button>
+            <button class="nav-tab" onclick="showSection('stream-simulator')">
+                Stream Switch Simulator
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Section 1: Career Explorer -->
+        <section id="career-explorer" class="section active">
+            <h2 class="section-title">Reverse Path Career Explorer</h2>
+            <p class="section-subtitle">Choose your dream career and discover the path to get there</p>
+
+            <!-- Filter Controls -->
+            <div class="filter-controls">
+                <button class="filter-btn active" onclick="filterCareers('all')">All Careers</button>
+                <button class="filter-btn" onclick="filterCareers('science')">Science</button>
+                <button class="filter-btn" onclick="filterCareers('commerce')">Commerce</button>
+                <button class="filter-btn" onclick="filterCareers('arts')">Arts</button>
+                <button class="filter-btn" onclick="filterCareers('vocational')">Vocational</button>
+            </div>
+
+            <!-- Career Cards -->
+            <div class="careers-grid" id="careers-grid">
+                <!-- Science Careers -->
+                <div class="career-card" data-stream="science" data-career="software-engineer">
+                    <div class="career-header">
+                        <span class="career-icon">💻</span>
+                        <h3 class="career-title">Software Engineer</h3>
+                        <span class="career-salary">₹6-25 LPA</span>
+                    </div>
+                    <p class="career-description">Design and develop software applications, websites, and systems that power our digital world.</p>
+                    <div class="career-requirements">
+                        <span class="requirement-tag">B.Tech/B.E</span>
+                        <span class="requirement-tag">Programming</span>
+                        <span class="requirement-tag">Problem Solving</span>
+                        <span class="requirement-tag">JEE Main</span>
+                    </div>
+                    <button class="career-cta" onclick="showRoadmap('software-engineer')">See How to Get There</button>
+                </div>
+
+                <div class="career-card" data-stream="science" data-career="doctor">
+                    <div class="career-header">
+                        <span class="career-icon">👨‍⚕️</span>
+                        <h3 class="career-title">Doctor (MBBS)</h3>
+                        <span class="career-salary">₹8-50 LPA</span>
+                    </div>
+                    <p class="career-description">Diagnose, treat, and care for patients while making a direct impact on human health and wellbeing.</p>
+                    <div class="career-requirements">
+                        <span class="requirement-tag">MBBS</span>
+                        <span class="requirement-tag">Biology</span>
+                        <span class="requirement-tag">Empathy</span>
+                        <span class="requirement-tag">NEET</span>
+                    </div>
+                    <button class="career-cta" onclick="showRoadmap('doctor')">See How to Get There</button>
+                </div>
+
+                <div class="career-card" data-stream="science" data-career="data-scientist">
+                    <div class="career-header">
+                        <span class="career-icon">📊</span>
+                        <h3 class="career-title">Data Scientist</h3>
+                        <span class="career-salary">₹8-30 LPA</span>
+                    </div>
+                    <p class="career-description">Extract insights from data to solve complex business problems and drive decision-making.</p>
+                    <div class="career-requirements">
+                        <span class="requirement-tag">B.Tech/B.Sc</span>
+                        <span class="requirement-tag">Statistics</span>
+                        <span class="requirement-tag">Python/R</span>
+                        <span class="requirement-tag">Mathematics</span>
+                    </div>
+                    <button class="career-cta" onclick="showRoadmap('data-scientist')">See How to Get There</button>
+                </div>
+
+                <!-- Commerce Careers -->
+                <div class="career-card" data-stream="commerce" data-career="chartered-accountant">
+                    <div class="career-header">
+                        <span class="career-icon">📈</span>
+                        <h3 class="career-title">Chartered Accountant</h3>
+                        <span class="career-salary">₹8-40 LPA</span>
+                    </div>
+                    <p class="career-description">Manage finances, audit accounts, and provide strategic financial advice to businesses and individuals.</p>
+                    <div class="career-requirements">
+                        <span class="requirement-tag">CA</span>
+                        <span class="requirement-tag">Accounting</span>
+                        <span class="requirement-tag">Taxation</span>
+                        <span class="requirement-tag">CA Foundation</span>
+                    </div>
+                    <button class="career-cta" onclick="showRoadmap('chartered-accountant')">See How to Get There</button>
+                </div>
+
+                <div class="career-card" data-stream="commerce" data-career="investment-banker">
+                    <div class="career-header">
+                        <span class="career-icon">💰</span>
+                        <h3 class="career-title">Investment Banker</h3>
+                        <span class="career-salary">₹12-50 LPA</span>
+                    </div>
+                    <p class="career-description">Help companies raise capital, execute mergers and acquisitions, and provide financial advisory services.</p>
+                    <div class="career-requirements">
+                        <span class="requirement-tag">MBA/BBA</span>
+                        <span class="requirement-tag">Finance</span>
+                        <span class="requirement-tag">Analytics</span>
+                        <span class="requirement-tag">CAT/GMAT</span>
+                    </div>
+                    <button class="career-cta" onclick="showRoadmap('investment-banker')">See How to Get There</button>
+                </div>
+
+                <!-- Arts Careers -->
+                <div class="career-card" data-stream="arts" data-career="lawyer">
+                    <div class="career-header">
+                        <span class="career-icon">⚖️</span>
+                        <h3 class="career-title">Lawyer</h3>
+                        <span class="career-salary">₹5-30 LPA</span>
+                    </div>
+                    <p class="career-description">Represent clients in legal matters, provide legal advice, and advocate for justice in courts.</p>
+                    <div class="career-requirements">
+                        <span class="requirement-tag">LLB</span>
+                        <span class="requirement-tag">Communication</span>
+                        <span class="requirement-tag">Research</span>
+                        <span class="requirement-tag">CLAT</span>
+                    </div>
+                    <button class="career-cta" onclick="showRoadmap('lawyer')">See How to Get There</button>
+                </div>
+
+                <div class="career-card" data-stream="arts" data-career="ux-designer">
+                    <div class="career-header">
+                        <span class="career-icon">🎨</span>
+                        <h3 class="career-title">UX Designer</h3>
+                        <span class="career-salary">₹4-18 LPA</span>
+                    </div>
+                    <p class="career-description">Create intuitive and engaging user experiences for digital products, websites, and applications.</p>
+                    <div class="career-requirements">
+                        <span class="requirement-tag">BFA/B.Des</span>
+                        <span class="requirement-tag">Design Tools</span>
+                        <span class="requirement-tag">User Research</span>
+                        <span class="requirement-tag">Portfolio</span>
+                    </div>
+                    <button class="career-cta" onclick="showRoadmap('ux-designer')">See How to Get There</button>
+                </div>
+
+                <!-- Vocational Careers -->
+                <div class="career-card" data-stream="vocational" data-career="chef">
+                    <div class="career-header">
+                        <span class="career-icon">👨‍🍳</span>
+                        <h3 class="career-title">Professional Chef</h3>
+                        <span class="career-salary">₹3-12 LPA</span>
+                    </div>
+                    <p class="career-description">Create culinary experiences, manage kitchen operations, and develop innovative recipes and menus.</p>
+                    <div class="career-requirements">
+                        <span class="requirement-tag">Hotel Management</span>
+                        <span class="requirement-tag">Culinary Skills</span>
+                        <span class="requirement-tag">Creativity</span>
+                        <span class="requirement-tag">Apprenticeship</span>
+                    </div>
+                    <button class="career-cta" onclick="showRoadmap('chef')">See How to Get There</button>
+                </div>
+
+                <div class="career-card" data-stream="vocational" data-career="digital-marketer">
+                    <div class="career-header">
+                        <span class="career-icon">📱</span>
+                        <h3 class="career-title">Digital Marketer</h3>
+                        <span class="career-salary">₹3-15 LPA</span>
+                    </div>
+                    <p class="career-description">Promote brands and products through online channels, social media, and digital advertising platforms.</p>
+                    <div class="career-requirements">
+                        <span class="requirement-tag">Any Degree</span>
+                        <span class="requirement-tag">Digital Tools</span>
+                        <span class="requirement-tag">Analytics</span>
+                        <span class="requirement-tag">Certifications</span>
+                    </div>
+                    <button class="career-cta" onclick="showRoadmap('digital-marketer')">See How to Get There</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Stream Switch Simulator -->
+        <section id="stream-simulator" class="section">
+            <h2 class="section-title">Stream Switch Simulator</h2>
+            <p class="section-subtitle">Compare the impact of switching between different academic streams</p>
+
+            <!-- Stream Comparison Controls -->
+            <div class="comparison-controls">
+                <select class="stream-selector" id="stream1" onchange="updateComparison()">
+                    <option value="science">Science Stream</option>
+                    <option value="commerce">Commerce Stream</option>
+                    <option value="arts">Arts Stream</option>
+                    <option value="vocational">Vocational Stream</option>
+                </select>
+                <span style="color: var(--navy); font-weight: 700; font-size: 1.2rem;">VS</span>
+                <select class="stream-selector" id="stream2" onchange="updateComparison()">
+                    <option value="commerce">Commerce Stream</option>
+                    <option value="science">Science Stream</option>
+                    <option value="arts">Arts Stream</option>
+                    <option value="vocational">Vocational Stream</option>
+                </select>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="comparison-table" id="comparison-table">
+                <div class="comparison-header">Feature</div>
+                <div class="comparison-header" id="header1">Science Stream</div>
+                <div class="comparison-header" id="header2">Commerce Stream</div>
+                
+                <div class="comparison-cell feature">Degrees Available</div>
+                <div class="comparison-cell" id="degrees1">B.Tech, MBBS, B.Sc</div>
+                <div class="comparison-cell" id="degrees2">B.Com, BBA, CA/CS</div>
+                
+                <div class="comparison-cell feature">Primary Careers</div>
+                <div class="comparison-cell" id="careers1">Engineer, Doctor, Scientist</div>
+                <div class="comparison-cell" id="careers2">Accountant, Manager, Entrepreneur</div>
+                
+                <div class="comparison-cell feature">Entrance Exams</div>
+                <div class="comparison-cell" id="exams1">JEE, NEET, BITSAT</div>
+                <div class="comparison-cell" id="exams2">CUET, CLAT, CA Foundation</div>
+                
+                <div class="comparison-cell feature">Key Skills</div>
+                <div class="comparison-cell" id="skills1">Analytical, Problem-solving</div>
+                <div class="comparison-cell" id="skills2">Strategic, Communication</div>
+                
+                <div class="comparison-cell feature">Flexibility</div>
+                <div class="comparison-cell positive" id="flexibility1">High</div>
+                <div class="comparison-cell neutral" id="flexibility2">Medium</div>
+                
+                <div class="comparison-cell feature">Job Market</div>
+                <div class="comparison-cell positive" id="market1">Expanding</div>
+                <div class="comparison-cell positive" id="market2">Stable</div>
+            </div>
+
+            <!-- Switch Impact Summary -->
+            <div class="impact-summary">
+                <h3 class="impact-title">💡 What Switching Means for You</h3>
+                <div class="impact-points">
+                    <div class="impact-point">
+                        <h4>📚 Catch-Up Required</h4>
+                        <p id="catchup-text">Switching from Science to Commerce requires learning business fundamentals and accounting principles</p>
+                    </div>
+                    <div class="impact-point">
+                        <h4>🚀 New Opportunities</h4>
+                        <p id="opportunities-text">You'll gain access to finance, business, and entrepreneurship career paths</p>
+                    </div>
+                    <div class="impact-point">
+                        <h4>🔄 Career Flexibility</h4>
+                        <p id="flexibility-text">Commerce offers strong foundation for both corporate careers and starting your own business</p>
+                    </div>
+                    <div class="impact-point">
+                        <h4>💚 Remember</h4>
+                        <p>Switching streams is completely normal! Many successful people have changed their paths. What matters is finding what truly interests you.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Career Roadmap Modal -->
+    <div id="roadmap-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="roadmap-content">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Stream data
+        const streamData = {
+            science: {
+                name: "Science Stream",
+                degrees: "B.Tech, MBBS, B.Sc, B.Pharmacy",
+                careers: "Engineer, Doctor, Scientist, Researcher",
+                exams: "JEE, NEET, BITSAT, COMEDK",
+                skills: "Analytical, Problem-solving, Research",
+                flexibility: "High",
+                market: "Expanding"
+            },
+            commerce: {
+                name: "Commerce Stream", 
+                degrees: "B.Com, BBA, CA/CS, CMA",
+                careers: "Accountant, Manager, Entrepreneur, Banker",
+                exams: "CUET, CLAT, CA Foundation, IPMAT",
+                skills: "Strategic, Communication, Leadership",
+                flexibility: "Medium", 
+                market: "Stable"
+            },
+            arts: {
+                name: "Arts Stream",
+                degrees: "B.A, BSW, BFA, LLB, B.Des",
+                careers: "Lawyer, Designer, Writer, Social Worker",
+                exams: "CLAT, CUET, BFA Entrance, Design Tests",
+                skills: "Creative, Critical thinking, Communication",
+                flexibility: "High",
+                market: "Growing"
+            },
+            vocational: {
+                name: "Vocational Stream",
+                degrees: "Diploma, ITI, Skill Certificates, Professional Courses",
+                careers: "Chef, Technician, Designer, Entrepreneur",
+                exams: "Direct Admission, Skill Tests, Portfolio Review",
+                skills: "Practical, Hands-on, Technical",
+                flexibility: "Very High",
+                market: "Expanding"
+            }
+        };
+
+        // Career roadmaps
+        const careerRoadmaps = {
+            'software-engineer': {
+                career: 'Software Engineer',
+                icon: '💻',
+                salary: '₹6-25 LPA',
+                roadmap: [
+                    { type: 'career', text: 'Software Engineer' },
+                    { type: 'degree', text: 'B.Tech/B.E in Computer Science or IT' },
+                    { type: 'stream', text: 'Science Stream (PCM + Computer Science)' },
+                    { type: 'subjects', text: 'Physics, Chemistry, Mathematics, Computer Science' }
+                ],
+                exams: ['JEE Main', 'JEE Advanced', 'BITSAT', 'State Engineering Exams'],
+                skills: ['Programming Languages (Python, Java, C++)', 'Data Structures & Algorithms', 'Software Development', 'Problem Solving'],
+                growth: ['Senior Developer → Team Lead → Engineering Manager', 'Specialist roles: DevOps, ML Engineer, Solution Architect'],
+                relatedCareers: ['Data Scientist', 'Product Manager', 'Cybersecurity Analyst']
+            },
+            'doctor': {
+                career: 'Doctor (MBBS)',
+                icon: '👨‍⚕️',
+                salary: '₹8-50 LPA',
+                roadmap: [
+                    { type: 'career', text: 'Doctor (MBBS)' },
+                    { type: 'degree', text: 'MBBS (5.5 years) + Internship (1 year)' },
+                    { type: 'stream', text: 'Science Stream (PCB)' },
+                    { type: 'subjects', text: 'Physics, Chemistry, Biology' }
+                ],
+                exams: ['NEET', 'AIIMS', 'JIPMER'],
+                skills: ['Medical Knowledge', 'Patient Care', 'Communication', 'Empathy', 'Critical Thinking'],
+                growth: ['Junior Doctor → Senior Resident → Consultant', 'Specialization: MD/MS in various fields'],
+                relatedCareers: ['Dentist', 'Pharmacist', 'Physiotherapist', 'Medical Researcher']
+            },
+            'chartered-accountant': {
+                career: 'Chartered Accountant',
+                icon: '📈',
+                salary: '₹8-40 LPA',
+                roadmap: [
+                    { type: 'career', text: 'Chartered Accountant' },
+                    { type: 'degree', text: 'CA (4-5 years) or B.Com + CA' },
+                    { type: 'stream', text: 'Commerce Stream' },
+                    { type: 'subjects', text: 'Accountancy, Business Studies, Economics' }
+                ],
+                exams: ['CA Foundation', 'CA Intermediate', 'CA Final'],
+                skills: ['Accounting', 'Taxation', 'Auditing', 'Financial Analysis', 'Business Advisory'],
+                growth: ['Article Assistant → CA → Senior CA → Partner in CA firm'],
+                relatedCareers: ['Company Secretary', 'Cost Accountant', 'Financial Analyst']
+            },
+            'lawyer': {
+                career: 'Lawyer',
+                icon: '⚖️',
+                salary: '₹5-30 LPA',
+                roadmap: [
+                    { type: 'career', text: 'Lawyer' },
+                    { type: 'degree', text: 'LLB (3 years) or B.A LLB (5 years)' },
+                    { type: 'stream', text: 'Arts Stream (Any stream accepted)' },
+                    { type: 'subjects', text: 'Any combination + Strong English' }
+                ],
+                exams: ['CLAT', 'AILET', 'State Law Entrances'],
+                skills: ['Legal Research', 'Communication', 'Critical Analysis', 'Negotiation', 'Ethics'],
+                growth: ['Junior Associate → Senior Associate → Partner → Judge'],
+                relatedCareers: ['Corporate Lawyer', 'Legal Advisor', 'Judge', 'Legal Journalist']
+            },
+            'chef': {
+                career: 'Professional Chef',
+                icon: '👨‍🍳',
+                salary: '₹3-12 LPA',
+                roadmap: [
+                    { type: 'career', text: 'Professional Chef' },
+                    { type: 'degree', text: 'Diploma in Hotel Management or Culinary Arts' },
+                    { type: 'stream', text: 'Any Stream + Vocational Training' },
+                    { type: 'subjects', text: 'Any subjects + Practical Training' }
+                ],
+                exams: ['Hotel Management Entrances', 'NCHM JEE', 'Institute-specific tests'],
+                skills: ['Culinary Techniques', 'Menu Planning', 'Kitchen Management', 'Food Safety', 'Creativity'],
+                growth: ['Commis Chef → Chef de Partie → Sous Chef → Head Chef'],
+                relatedCareers: ['Food Blogger', 'Restaurant Manager', 'Food Consultant', 'Catering Business Owner']
+            },
+            'data-scientist': {
+                career: 'Data Scientist',
+                icon: '📊',
+                salary: '₹8-30 LPA',
+                roadmap: [
+                    { type: 'career', text: 'Data Scientist' },
+                    { type: 'degree', text: 'B.Tech/B.E or B.Sc in Computer Science/Statistics' },
+                    { type: 'stream', text: 'Science Stream (PCM)' },
+                    { type: 'subjects', text: 'Physics, Chemistry, Mathematics' }
+                ],
+                exams: ['JEE Main', 'CUET', 'University Entrance Tests'],
+                skills: ['Python/R Programming', 'Statistics', 'Machine Learning', 'Data Visualization', 'SQL'],
+                growth: ['Junior Data Analyst → Data Scientist → Senior Data Scientist → Data Science Manager'],
+                relatedCareers: ['Machine Learning Engineer', 'Business Analyst', 'Research Scientist']
+            },
+            'investment-banker': {
+                career: 'Investment Banker',
+                icon: '💰',
+                salary: '₹12-50 LPA',
+                roadmap: [
+                    { type: 'career', text: 'Investment Banker' },
+                    { type: 'degree', text: 'MBA from top B-school or B.Com + CFA' },
+                    { type: 'stream', text: 'Commerce Stream' },
+                    { type: 'subjects', text: 'Accountancy, Business Studies, Economics, Mathematics' }
+                ],
+                exams: ['CAT', 'GMAT', 'CFA Level 1, 2, 3'],
+                skills: ['Financial Modeling', 'Valuation', 'Market Analysis', 'Client Relations', 'Risk Assessment'],
+                growth: ['Analyst → Associate → Vice President → Director → Managing Director'],
+                relatedCareers: ['Corporate Finance', 'Private Equity', 'Wealth Management', 'Financial Consultant']
+            },
+            'ux-designer': {
+                career: 'UX Designer',
+                icon: '🎨',
+                salary: '₹4-18 LPA',
+                roadmap: [
+                    { type: 'career', text: 'UX Designer' },
+                    { type: 'degree', text: 'BFA/B.Des or Any degree + UX Certification' },
+                    { type: 'stream', text: 'Arts Stream or Any Stream' },
+                    { type: 'subjects', text: 'Any subjects + Design Portfolio' }
+                ],
+                exams: ['Design Entrance Tests', 'Portfolio Reviews', 'NIFT', 'NID'],
+                skills: ['Design Tools (Figma, Adobe)', 'User Research', 'Prototyping', 'Information Architecture', 'Usability Testing'],
+                growth: ['Junior Designer → UX Designer → Senior Designer → Design Lead → Head of Design'],
+                relatedCareers: ['UI Designer', 'Product Designer', 'Design Researcher', 'Creative Director']
+            },
+            'digital-marketer': {
+                career: 'Digital Marketer',
+                icon: '📱',
+                salary: '₹3-15 LPA',
+                roadmap: [
+                    { type: 'career', text: 'Digital Marketer' },
+                    { type: 'degree', text: 'Any Degree + Digital Marketing Certifications' },
+                    { type: 'stream', text: 'Any Stream' },
+                    { type: 'subjects', text: 'Any subjects + Strong English' }
+                ],
+                exams: ['Google Ads Certification', 'Facebook Blueprint', 'HubSpot Certification'],
+                skills: ['SEO/SEM', 'Social Media Marketing', 'Content Creation', 'Analytics', 'Email Marketing'],
+                growth: ['Digital Marketing Executive → Manager → Senior Manager → Head of Digital Marketing'],
+                relatedCareers: ['Content Marketer', 'Social Media Manager', 'Growth Hacker', 'Marketing Consultant']
+            }
+        };
+
+        // Show specific section
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Hide all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Activate corresponding nav tab
+            event.target.classList.add('active');
+        }
+
+        // Filter careers by stream
+        function filterCareers(stream) {
+            const cards = document.querySelectorAll('.career-card');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            // Update active filter button
+            filterBtns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Show/hide cards based on filter
+            cards.forEach(card => {
+                if (stream === 'all' || card.dataset.stream === stream) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Show career roadmap modal
+        function showRoadmap(careerKey) {
+            const modal = document.getElementById('roadmap-modal');
+            const content = document.getElementById('roadmap-content');
+            const roadmap = careerRoadmaps[careerKey];
+            
+            if (!roadmap) return;
+            
+            content.innerHTML = `
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <span style="font-size: 3rem;">${roadmap.icon}</span>
+                    <h2 style="color: var(--navy); margin: 10px 0;">${roadmap.career}</h2>
+                    <span style="background: var(--peach); color: var(--navy); padding: 5px 15px; border-radius: 20px; font-weight: 600;">${roadmap.salary}</span>
+                </div>
+                
+                <div class="roadmap-flowchart">
+                    <div class="roadmap-step">
+                        ${roadmap.roadmap.map((step, index) => `
+                            <div class="roadmap-node ${step.type}">${step.text}</div>
+                            ${index < roadmap.roadmap.length - 1 ? '<div class="roadmap-arrow">↑</div>' : ''}
+                        `).reverse().join('')}
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 25px;">
+                    <div style="background: var(--cream); padding: 20px; border-radius: 12px; border-left: 4px solid var(--sage);">
+                        <h3 style="color: var(--navy); margin-bottom: 15px;">Entrance Exams</h3>
+                        ${roadmap.exams.map(exam => `<div style="background: white; padding: 8px 12px; margin: 5px 0; border-radius: 6px; font-size: 0.9rem;">${exam}</div>`).join('')}
+                    </div>
+                    
+                    <div style="background: var(--cream); padding: 20px; border-radius: 12px; border-left: 4px solid var(--coral);">
+                        <h3 style="color: var(--navy); margin-bottom: 15px;">Skills Needed</h3>
+                        ${roadmap.skills.map(skill => `<div style="background: white; padding: 8px 12px; margin: 5px 0; border-radius: 6px; font-size: 0.9rem;">${skill}</div>`).join('')}
+                    </div>
+                </div>
+                
+                <div style="background: var(--peach); padding: 20px; border-radius: 12px; margin-top: 20px;">
+                    <h3 style="color: var(--navy); margin-bottom: 15px;">Career Growth Path</h3>
+                    ${roadmap.growth.map(path => `<div style="background: white; padding: 12px; margin: 8px 0; border-radius: 8px; font-size: 0.9rem;">${path}</div>`).join('')}
+                </div>
+                
+                <div style="background: linear-gradient(135deg, var(--sage), var(--navy)); color: white; padding: 20px; border-radius: 12px; margin-top: 20px;">
+                    <h3 style="margin-bottom: 15px;">Related Career Options</h3>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        ${roadmap.relatedCareers.map(career => `<span style="background: rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 15px; font-size: 0.9rem;">${career}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('roadmap-modal').classList.remove('active');
+        }
+
+        // Update stream comparison
+        function updateComparison() {
+            const stream1 = document.getElementById('stream1').value;
+            const stream2 = document.getElementById('stream2').value;
+            const data1 = streamData[stream1];
+            const data2 = streamData[stream2];
+            
+            // Update headers
+            document.getElementById('header1').textContent = data1.name;
+            document.getElementById('header2').textContent = data2.name;
+            
+            // Update comparison cells
+            document.getElementById('degrees1').textContent = data1.degrees;
+            document.getElementById('degrees2').textContent = data2.degrees;
+            
+            document.getElementById('careers1').textContent = data1.careers;
+            document.getElementById('careers2').textContent = data2.careers;
+            
+            document.getElementById('exams1').textContent = data1.exams;
+            document.getElementById('exams2').textContent = data2.exams;
+            
+            document.getElementById('skills1').textContent = data1.skills;
+            document.getElementById('skills2').textContent = data2.skills;
+            
+            document.getElementById('flexibility1').textContent = data1.flexibility;
+            document.getElementById('flexibility2').textContent = data2.flexibility;
+            
+            document.getElementById('market1').textContent = data1.market;
+            document.getElementById('market2').textContent = data2.market;
+            
+            // Update impact summary
+            updateImpactSummary(stream1, stream2);
+        }
+
+        // Update impact summary based on stream comparison
+        function updateImpactSummary(stream1, stream2) {
+            const catchupText = document.getElementById('catchup-text');
+            const opportunitiesText = document.getElementById('opportunities-text');
+            const flexibilityText = document.getElementById('flexibility-text');
+            
+            const switchText = {
+                'science-commerce': {
+                    catchup: 'Switching from Science to Commerce requires learning business fundamentals, accounting principles, and economic concepts',
+                    opportunities: 'You\'ll gain access to finance, business management, entrepreneurship, and consulting career paths',
+                    flexibility: 'Commerce offers strong foundation for both corporate careers and starting your own business'
+                },
+                'commerce-science': {
+                    catchup: 'Switching from Commerce to Science requires strengthening mathematics and learning scientific methodology',
+                    opportunities: 'You\'ll unlock engineering, medical, research, and technology career opportunities',
+                    flexibility: 'Science provides diverse paths from technical roles to research and innovation'
+                },
+                'science-arts': {
+                    catchup: 'Switching from Science to Arts focuses more on critical thinking, communication, and creative expression',
+                    opportunities: 'You\'ll access law, design, media, social work, and creative industry careers',
+                    flexibility: 'Arts offers maximum flexibility to explore diverse interests and interdisciplinary fields'
+                },
+                'arts-science': {
+                    catchup: 'Switching from Arts to Science requires building strong mathematical and analytical foundations',
+                    opportunities: 'You\'ll gain access to STEM careers including engineering, medicine, and research',
+                    flexibility: 'Science offers structured pathways with clear progression in technical fields'
+                }
+            };
+            
+            const key = `${stream1}-${stream2}`;
+            const defaultText = switchText[key] || {
+                catchup: 'Each stream switch requires adapting to new subjects and thinking approaches',
+                opportunities: 'Every stream offers unique career opportunities and growth paths',
+                flexibility: 'All streams can lead to successful and fulfilling careers'
+            };
+            
+            catchupText.textContent = defaultText.catchup;
+            opportunitiesText.textContent = defaultText.opportunities;
+            flexibilityText.textContent = defaultText.flexibility;
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('roadmap-modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Initialize comparison on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateComparison();
+        });
+    </script>
+    <script src="navbar.js"></script>
+</body>
+</html>

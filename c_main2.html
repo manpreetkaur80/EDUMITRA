@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPath Navigator - Your Future Starts Here</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f4f1de 0%, #f2cc8f 50%, #e07a5f 100%);
+            min-height: 100vh;
+            color: #3d405b;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(129, 178, 154, 0.2);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #3d405b;
+        }
+
+        .logo i {
+            color: #81b29a;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .lang-toggle, .theme-toggle {
+            background: #81b29a;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            color: white;
+            font-weight: 600;
+        }
+
+        .lang-toggle:hover, .theme-toggle:hover {
+            background: #e07a5f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(224, 122, 95, 0.3);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Landing Page */
+        .hero-section {
+            text-align: center;
+            margin-bottom: 4rem;
+            color: #3d405b;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #3d405b, #81b29a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            opacity: 0.85;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(129, 178, 154, 0.15);
+            color: #81b29a;
+            padding: 0.75rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-bottom: 3rem;
+            border: 2px solid rgba(129, 178, 154, 0.3);
+        }
+
+        /* Main Cards Grid */
+        .main-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 25px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid transparent;
+        }
+
+        .main-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.15);
+        }
+
+        .main-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            border-radius: 25px 25px 0 0;
+        }
+
+        .card-class10::before { background: linear-gradient(90deg, #81b29a, #f4f1de); }
+        .card-class12::before { background: linear-gradient(90deg, #e07a5f, #f2cc8f); }
+        .card-career::before { background: linear-gradient(90deg, #f2cc8f, #f4f1de); }
+
+        .main-card-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            color: white;
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .icon-class10 { background: linear-gradient(135deg, #81b29a, #f4f1de); }
+        .icon-class12 { background: linear-gradient(135deg, #e07a5f, #f2cc8f); }
+        .icon-career { background: linear-gradient(135deg, #f2cc8f, #f4f1de); color: #3d405b; }
+
+        .main-card-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #3d405b;
+        }
+
+        .main-card-subtitle {
+            color: #81b29a;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .main-card-description {
+            color: #3d405b;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+
+        .main-card-features {
+            background: #f4f1de;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .main-card-features h4 {
+            font-size: 0.9rem;
+            color: #e07a5f;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+            color: #3d405b;
+            font-size: 0.9rem;
+        }
+
+        .feature-list i {
+            color: #81b29a;
+            font-size: 1rem;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(135deg, #e07a5f, #f2cc8f);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(224, 122, 95, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #e07a5f;
+            border: 3px solid #e07a5f;
+        }
+
+        .btn-secondary:hover {
+            background: #e07a5f;
+            color: white;
+        }
+
+        .back-btn {
+            background: none;
+            border: 2px solid #81b29a;
+            color: #81b29a;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            background: #81b29a;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Progress Indicator */
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            color: #3d405b;
+            opacity: 0.4;
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .progress-step.completed {
+            opacity: 0.8;
+            color: #81b29a;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(129, 178, 154, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 1rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .step-circle.active {
+            background: #81b29a;
+            color: white;
+            box-shadow: 0 5px 20px rgba(129, 178, 154, 0.4);
+        }
+
+        .step-line {
+            width: 60px;
+            height: 3px;
+            background: rgba(129, 178, 154, 0.2);
+            border-radius: 2px;
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #3d405b;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .quiz-option {
+            background: #f4f1de;
+            border: 2px solid transparent;
+            padding: 1rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .quiz-option:hover {
+            border-color: #81b29a;
+            transform: translateY(-2px);
+        }
+
+        .quiz-option.selected {
+            background: #81b29a;
+            color: white;
+            border-color: #81b29a;
+        }
+
+        .quiz-progress {
+            background: #f4f1de;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .quiz-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #81b29a, #e07a5f);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        /* Stream Cards */
+        .stream-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stream-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stream-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .stream-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .science::before { background: linear-gradient(90deg, #81b29a, #f4f1de); }
+        .commerce::before { background: linear-gradient(90deg, #e07a5f, #f2cc8f); }
+        .arts::before { background: linear-gradient(90deg, #f2cc8f, #f4f1de); }
+        .vocational::before { background: linear-gradient(90deg, #3d405b, #81b29a); }
+
+        .stream-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .icon-science { background: linear-gradient(135deg, #81b29a, #f4f1de); }
+        .icon-commerce { background: linear-gradient(135deg, #e07a5f, #f2cc8f); }
+        .icon-arts { background: linear-gradient(135deg, #f2cc8f, #f4f1de); color: #3d405b; }
+        .icon-vocational { background: linear-gradient(135deg, #3d405b, #81b29a); }
+
+        /* Compare Feature */
+        .compare-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+        }
+
+        .compare-toggle {
+            background: linear-gradient(135deg, #f2cc8f, #f4f1de);
+            color: #3d405b;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .compare-card {
+            background: #f4f1de;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid #81b29a;
+        }
+
+        .compare-card h3 {
+            color: #3d405b;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        /* Course Cards */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid #81b29a;
+            position: relative;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        .course-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .course-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #3d405b;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-tag {
+            background: #f4f1de;
+            color: #3d405b;
+            padding: 0.3rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .bookmark-btn {
+            background: none;
+            border: none;
+            color: #81b29a;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .bookmark-btn:hover {
+            background: #f4f1de;
+            transform: scale(1.2);
+        }
+
+        .bookmark-btn.active {
+            color: #e07a5f;
+            background: #f4f1de;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 1rem 2rem;
+            text-align: center;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            min-width: 120px;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #e07a5f, #f2cc8f);
+            color: white;
+        }
+
+        /* Filters */
+        .filters {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .filter-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .filter-select {
+            padding: 1rem;
+            border: 2px solid #f4f1de;
+            border-radius: 15px;
+            background: white;
+            color: #3d405b;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: #81b29a;
+        }
+
+        /* Career Explorer */
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .career-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .career-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .career-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #3d405b;
+            margin-bottom: 1rem;
+        }
+
+        .salary-badge {
+            background: linear-gradient(135deg, #81b29a, #f4f1de);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .nav-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .main-cards-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .progress-step span {
+                display: none;
+            }
+
+            .step-circle {
+                margin: 0 0.5rem;
+            }
+
+            .step-line {
+                width: 30px;
+            }
+
+            .compare-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Floating Elements */
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape1 {
+            width: 100px;
+            height: 100px;
+            background: #81b29a;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape2 {
+            width: 150px;
+            height: 150px;
+            background: #e07a5f;
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .shape3 {
+            width: 80px;
+            height: 80px;
+            background: #f2cc8f;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        /* Chatbot */
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e07a5f, #f2cc8f);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 30px rgba(224, 122, 95, 0.3);
+            transition: all 0.3s ease;
+            font-size: 1.5rem;
+            z-index: 1001;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+    <link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+    <!-- Floating Background Shapes -->
+    <div class="floating-shapes">
+        <div class="floating-shape shape1"></div>
+        <div class="floating-shape shape2"></div>
+        <div class="floating-shape shape3"></div>
+    </div>
+
+    <!-- Navbar -->
+        <nav class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/128/5935/5935473.png" alt="Edumitra Logo">
+                <span class="logo-text">EDUMITRA</span>
+            </a>
+            <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="quiz.html">Aptitude Quiz</a></li>
+                <li><a href="courses.html">Explore Courses</a></li>
+                <li><a href="colleges.html">Explore Colleges</a></li>
+                <li><a href="reverse.html">Explore Careers</a></li>
+                <li><a href="ai_chatbot.html">AI Recommendation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Landing Page -->
+        <div id="landing-page" class="page active">
+            <div class="hero-section">
+                <div class="hero-badge">
+                    <i data-lucide="sparkles"></i>
+                    <span>Your Future Starts Here</span>
+                </div>
+                <h1 class="hero-title">Discover Your Perfect Path</h1>
+                <p class="hero-subtitle">Navigate your academic journey with confidence. Explore streams, discover careers, and plan your future with personalized guidance designed just for you.</p>
+            </div>
+
+            <div class="main-cards-grid">
+                <!-- Card 1: After Class 10 -->
+                <div class="main-card card-class10" onclick="showPage('stream-selector')">
+                    <div class="main-card-icon icon-class10">
+                        <i data-lucide="route"></i>
+                    </div>
+                    <h3 class="main-card-title">After Class 10</h3>
+                    <p class="main-card-subtitle">Stream Selection Journey</p>
+                    <p class="main-card-description">Discover the perfect stream that matches your interests and strengths. Take our personalized quiz and explore all possibilities.</p>
+                    
+                    <div class="main-card-features">
+                        <h4>✨ What's Inside</h4>
+                        <ul class="feature-list">
+                            <li><i data-lucide="brain"></i> Aptitude & Interest Quiz</li>
+                            <li><i data-lucide="layers"></i> Stream Overview (Science, Commerce, Arts)</li>
+                            <li><i data-lucide="map"></i> Subject Combination Guide</li>
+                            <li><i data-lucide="target"></i> Career Path Previews</li>
+                            <li><i data-lucide="calendar"></i> Exam Timeline Tracker</li>
+                            <li><i data-lucide="shuffle"></i> "What If I Switch?" Simulator</li>
+                        </ul>
+                    </div>
+                    
+                    <button class="btn">
+                        Start Your Journey
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Card 2: After Class 12 -->
+                <div class="main-card card-class12" onclick="showPage('degree-explorer')">
+                    <div class="main-card-icon icon-class12">
+                        <i data-lucide="graduation-cap"></i>
+                    </div>
+                    <h3 class="main-card-title">After Class 12</h3>
+                    <p class="main-card-subtitle">Degree & Career Planning</p>
+                    <p class="main-card-description">Explore degree programs, build your academic roadmap, and connect with colleges that align with your career goals.</p>
+                    
+                    <div class="main-card-features">
+                        <h4>🎓 What's Inside</h4>
+                        <ul class="feature-list">
+                            <li><i data-lucide="book-open"></i> Stream-wise Degree Categories</li>
+                            <li><i data-lucide="grid"></i> Course Cards with Detailed Info</li>
+                            <li><i data-lucide="map-pin"></i> College Directory & Reviews</li>
+                            <li><i data-lucide="users"></i> Role Model Stories</li>
+                            <li><i data-lucide="bookmark"></i> Moodboard Builder</li>
+                            <li><i data-lucide="download"></i> Study Resource Kit</li>
+                        </ul>
+                    </div>
+                    
+                    <button class="btn">
+                        Explore Degrees
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Card 3: Career Explorer -->
+                <div class="main-card card-career" onclick="showPage('career-explorer')">
+                    <div class="main-card-icon icon-career">
+                        <i data-lucide="telescope"></i>
+                    </div>
+                    <h3 class="main-card-title">Career Explorer</h3>
+                    <p class="main-card-subtitle">Reverse Path Guidance</p>
+                    <p class="main-card-description">Start with your dream career and work backwards. Discover the exact path, skills, and education needed to get there.</p>
+                    
+                    <div class="main-card-features">
+                        <h4>🚀 What's Inside</h4>
+                        <ul class="feature-list">
+                            <li><i data-lucide="briefcase"></i> Career Cards with Salary Info</li>
+                            <li><i data-lucide="star"></i> Real-life Role Models</li>
+                            <li><i data-lucide="map"></i> "How to Get There" Roadmaps</li>
+                            <li><i data-lucide="filter"></i> Smart Career Filters</li>
+                            <li><i data-lucide="link"></i> Direct Course Connections</li>
+                            <li><i data-lucide="message-circle"></i> Career FAQ Chatbot</li>
+                        </ul>
+                    </div>
+                    
+                    <button class="btn">
+                        Explore Careers
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+                </div>

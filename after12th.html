@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Your Path After Class 10</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #3d405b;
+            background: linear-gradient(135deg, #f4f1de 0%, #f2cc8f 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            text-align: center;
+            padding: 60px 0 40px;
+            background: linear-gradient(135deg, #f4f1de 0%, #81b29a 100%);
+        }
+
+        .header-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: #3d405b;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #3d405b, #e07a5f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            color: #3d405b;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.8;
+        }
+
+        /* Flowchart Section */
+        .flowchart-section {
+            padding: 40px 0;
+            margin-bottom: 40px;
+        }
+
+        .flowchart-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        .flowchart {
+            display: flex;
+            align-items: center;
+            min-width: 800px;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .flow-node {
+            background: linear-gradient(135deg, #81b29a 0%, #3d405b 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 120px;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .flow-node.start {
+            background: linear-gradient(135deg, #f2cc8f 0%, #e07a5f 100%);
+            color: #3d405b;
+        }
+
+        .flow-arrow {
+            width: 30px;
+            height: 2px;
+            background: #3d405b;
+            position: relative;
+        }
+
+        .flow-arrow::after {
+            content: '';
+            position: absolute;
+            right: -5px;
+            top: -3px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid #3d405b;
+            border-top: 4px solid transparent;
+            border-bottom: 4px solid transparent;
+        }
+
+        .flowchart-note {
+            text-align: center;
+            font-style: italic;
+            color: #3d405b;
+            margin-top: 20px;
+            opacity: 0.7;
+        }
+
+        /* Stream Cards Grid */
+        .streams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 40px 0;
+        }
+
+        .stream-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stream-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .stream-card.science {
+            border-top: 4px solid #81b29a;
+        }
+
+        .stream-card.commerce {
+            border-top: 4px solid #e07a5f;
+        }
+
+        .stream-card.vocational {
+            border-top: 4px solid #f2cc8f;
+        }
+
+        .stream-card.diploma {
+            border-top: 4px solid #3d405b;
+        }
+
+        .card-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #3d405b;
+        }
+
+        .card-summary {
+            color: #3d405b;
+            margin-bottom: 24px;
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+
+        .card-button {
+            background: linear-gradient(135deg, #81b29a 0%, #3d405b 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .card-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(129, 178, 154, 0.4);
+        }
+
+        /* Detail Sections */
+        .detail-section {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            margin: 40px 0;
+            padding: 40px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .detail-section.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .detail-icon {
+            font-size: 40px;
+            margin-right: 20px;
+        }
+
+        .detail-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3d405b;
+        }
+
+        .back-button {
+            background: #f4f1de;
+            color: #3d405b;
+            border: 1px solid #e07a5f;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-left: auto;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #e07a5f;
+            color: white;
+        }
+
+        .detail-content {
+            display: grid;
+            gap: 30px;
+        }
+
+        .content-section {
+            background: #f4f1de;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid #81b29a;
+        }
+
+        .content-section h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #3d405b;
+        }
+
+        .subject-grid, .degree-grid, .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .item-tag {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 500;
+            border: 1px solid #e07a5f;
+            transition: all 0.3s ease;
+            color: #3d405b;
+        }
+
+        .item-tag:hover {
+            border-color: #81b29a;
+            background: #f2cc8f;
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .header {
+                padding: 40px 0 30px;
+            }
+
+            .flowchart-container {
+                padding: 20px;
+            }
+
+            .flowchart {
+                flex-direction: column;
+                min-width: auto;
+                align-items: stretch;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+                align-self: center;
+                margin: 10px 0;
+            }
+
+            .streams-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .detail-section {
+                margin: 20px 0;
+                padding: 25px;
+            }
+
+            .detail-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .back-button {
+                margin-left: 0;
+                align-self: stretch;
+            }
+
+            .subject-grid, .degree-grid, .career-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Progress Indicator */
+        .progress-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #81b29a, #e07a5f);
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+
+        /* Breadcrumbs */
+        .breadcrumbs {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #3d405b;
+        }
+
+        .breadcrumb-item {
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb-item:hover {
+            color: #e07a5f;
+        }
+
+        .breadcrumb-separator {
+            color: #81b29a;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+    <link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+    <div class="progress-indicator" id="progressBar"></div>
+    
+        <nav class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/128/5935/5935473.png" alt="Edumitra Logo">
+                <span class="logo-text">EDUMITRA</span>
+            </a>
+            <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="quiz.html">Aptitude Quiz</a></li>
+                <li><a href="courses.html">Explore Courses</a></li>
+                <li><a href="colleges.html">Explore Colleges</a></li>
+                <li><a href="reverse.html">Explore Careers</a></li>
+                <li><a href="ai_chatbot.html">AI Recommendation</a></li>
+            </ul>
+        </div>
+    </nav>
+    <header class="header">
+        <div class="container">
+            <div class="header-icon">🎓</div>
+            <h1>Explore Your Path After Class 10</h1>
+            <p>Choose your stream and discover degrees, careers, and growth opportunities</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Breadcrumbs -->
+        <div class="breadcrumbs" id="breadcrumbs">
+            <span class="breadcrumb-item" onclick="showOverview()">Home</span>
+        </div>
+
+        <!-- Overview Section -->
+        <section id="overview" class="overview-section">
+            <!-- Flowchart Section -->
+            <div class="flowchart-section">
+                <div class="flowchart-container">
+                    <div class="flowchart">
+                        <div class="flow-node start">Class 10</div>
+                        <div class="flow-arrow"></div>
+                        <div class="flow-node">Stream</div>
+                        <div class="flow-arrow"></div>
+                        <div class="flow-node">Subjects</div>
+                        <div class="flow-arrow"></div>
+                        <div class="flow-node">Degrees</div>
+                        <div class="flow-arrow"></div>
+                        <div class="flow-node">Careers</div>
+                        <div class="flow-arrow"></div>
+                        <div class="flow-node">Higher Studies</div>
+                    </div>
+                </div>
+                <p class="flowchart-note">This is a general overview. Click below to explore each stream in detail.</p>
+            </div>
+
+            <!-- Stream Cards -->
+            <div class="streams-grid">
+                <div class="stream-card science" onclick="showDetail('science')">
+                    <span class="card-icon">🔬</span>
+                    <h2 class="card-title">Science Stream</h2>
+                    <p class="card-summary">Explore engineering, medicine, and research careers through PCM, PCB, or PCMB subject groups.</p>
+                    <button class="card-button">View Science Pathway</button>
+                </div>
+
+                <div class="stream-card commerce" onclick="showDetail('commerce')">
+                    <span class="card-icon">💼</span>
+                    <h2 class="card-title">Commerce Stream</h2>
+                    <p class="card-summary">Discover business, finance, and entrepreneurship through B.Com, BBA, and CA/CS routes.</p>
+                    <button class="card-button">View Commerce Pathway</button>
+                </div>
+
+                <div class="stream-card vocational" onclick="showDetail('vocational')">
+                    <span class="card-icon">🛠️</span>
+                    <h2 class="card-title">Vocational Courses</h2>
+                    <p class="card-summary">Hands-on training in trades like electrician, hospitality, agriculture, and beauty.</p>
+                    <button class="card-button">View Vocational Pathway</button>
+                </div>
+
+                <div class="stream-card diploma" onclick="showDetail('diploma')">
+                    <span class="card-icon">🏫</span>
+                    <h2 class="card-title">Diploma Programs</h2>
+                    <p class="card-summary">2–3 year technical diplomas in engineering, design, hotel management, and more.</p>
+                    <button class="card-button">View Diploma Pathway</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Science Detail Section -->
+        <section id="science-detail" class="detail-section">
+            <div class="detail-header">
+                <span class="detail-icon">🔬</span>
+                <h2 class="detail-title">Science Stream</h2>
+                <button class="back-button" onclick="showOverview()">← Back to Overview</button>
+            </div>
+
+            <div class="detail-content">
+                <div class="content-section">
+                    <h3>Subject Combinations</h3>
+                    <div class="subject-grid">
+                        <div class="item-tag">PCM (Physics, Chemistry, Maths)</div>
+                        <div class="item-tag">PCB (Physics, Chemistry, Biology)</div>
+                        <div class="item-tag">PCMB (All Four)</div>
+                        <div class="item-tag">Computer Science</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>Popular Degree Options</h3>
+                    <div class="degree-grid">
+                        <div class="item-tag">B.Tech/B.E (4 years)</div>
+                        <div class="item-tag">MBBS (5.5 years)</div>
+                        <div class="item-tag">B.Sc (3 years)</div>
+                        <div class="item-tag">B.Pharmacy (4 years)</div>
+                        <div class="item-tag">BCA (3 years)</div>
+                        <div class="item-tag">B.Arch (5 years)</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>Career Opportunities</h3>
+                    <div class="career-grid">
+                        <div class="item-tag">Software Engineer</div>
+                        <div class="item-tag">Doctor</div>
+                        <div class="item-tag">Research Scientist</div>
+                        <div class="item-tag">Data Scientist</div>
+                        <div class="item-tag">Biotechnologist</div>
+                        <div class="item-tag">Civil Engineer</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>Entrance Exams</h3>
+                    <p>JEE Main/Advanced, NEET, BITSAT, COMEDK, VITEEE, and state-level engineering/medical entrance exams</p>
+                </div>
+
+                <div class="content-section">
+                    <h3>Skills You'll Develop</h3>
+                    <p>Analytical thinking, problem-solving, research methodology, technical expertise, innovation, and scientific reasoning</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Commerce Detail Section -->
+        <section id="commerce-detail" class="detail-section">
+            <div class="detail-header">
+                <span class="detail-icon">💼</span>
+                <h2 class="detail-title">Commerce Stream</h2>
+                <button class="back-button" onclick="showOverview()">← Back to Overview</button>
+            </div>
+
+            <div class="detail-content">
+                <div class="content-section">
+                    <h3>Core Subjects</h3>
+                    <div class="subject-grid">
+                        <div class="item-tag">Accountancy</div>
+                        <div class="item-tag">Business Studies</div>
+                        <div class="item-tag">Economics</div>
+                        <div class="item-tag">Mathematics (Optional)</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>Popular Degree Options</h3>
+                    <div class="degree-grid">
+                        <div class="item-tag">B.Com (3 years)</div>
+                        <div class="item-tag">BBA (3 years)</div>
+                        <div class="item-tag">CA (4-5 years)</div>
+                        <div class="item-tag">CS (3 years)</div>
+                        <div class="item-tag">CMA (3-4 years)</div>
+                        <div class="item-tag">B.Com (Hons)</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>Career Opportunities</h3>
+                    <div class="career-grid">
+                        <div class="item-tag">Chartered Accountant</div>
+                        <div class="item-tag">Investment Banker</div>
+                        <div class="item-tag">Financial Analyst</div>
+                        <div class="item-tag">Business Consultant</div>
+                        <div class="item-tag">Entrepreneur</div>
+                        <div class="item-tag">Marketing Manager</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>Entrance Exams</h3>
+                    <p>CLAT, DU JAT, BBA entrance exams, CA Foundation, CS Foundation, and university-specific tests</p>
+                </div>
+
+                <div class="content-section">
+                    <h3>Skills You'll Develop</h3>
+                    <p>Financial literacy, business acumen, analytical thinking, communication, leadership, and entrepreneurial mindset</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vocational Detail Section -->
+        <section id="vocational-detail" class="detail-section">
+            <div class="detail-header">
+                <span class="detail-icon">🛠️</span>
+                <h2 class="detail-title">Vocational Courses</h2>
+                <button class="back-button" onclick="showOverview()">← Back to Overview</button>
+            </div>
+
+            <div class="detail-content">
+                <div class="content-section">
+                    <h3>Popular Trades</h3>
+                    <div class="subject-grid">
+                        <div class="item-tag">Electrician</div>
+                        <div class="item-tag">Plumber</div>
+                        <div class="item-tag">Beauty & Wellness</div>
+                        <div class="item-tag">Hospitality</div>
+                        <div class="item-tag">Agriculture</div>
+                        <div class="item-tag">Automotive</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>Course Duration</h3>
+                    <div class="degree-grid">
+                        <div class="item-tag">6 months - 2 years</div>
+                        <div class="item-tag">Certificate Courses</div>
+                        <div class="item-tag">Diploma Programs</div>
+                        <div class="item-tag">Apprenticeships</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>Career Opportunities</h3>
+                    <div class="career-grid">
+                        <div class="item-tag">Skilled Tradesperson</div>
+                        <div class="item-tag">Salon Owner</div>
+                        <div class="item-tag">Chef/Cook</div>
+                        <div class="item-tag">Mechanic</div>
+                        <div class="item-tag">Farmer/Agriculturist</div>
+                        <div class="item-tag">Small Business Owner</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>Benefits</h3>
+                    <p>Quick entry into workforce, practical skills, entrepreneurship opportunities, and immediate earning potential</p>
+                </div>
+
+                <div class="content-section">
+                    <h3>Skills You'll Develop</h3>
+                    <p>Hands-on expertise, problem-solving, technical skills, customer service, and business management</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diploma Detail Section -->
+        <section id="diploma-detail" class="detail-section">
+            <div class="detail-header">
+                <span class="detail-icon">🏫</span>
+                <h2 class="detail-title">Diploma Programs</h2>
+                <button class="back-button" onclick="showOverview()">← Back to Overview</button>
+            </div>
+
+            <div class="detail-content">
+                <div class="content-section">
+                    <h3>Popular Diploma Fields</h3>
+                    <div class="subject-grid">
+                        <div class="item-tag">Mechanical Engineering</div>
+                        <div class="item-tag">Computer Science</div>
+                        <div class="item-tag">Civil Engineering</div>
+                        <div class="item-tag">Electrical Engineering</div>
+                        <div class="item-tag">Hotel Management</div>
+                        <div class="item-tag">Fashion Design</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>Course Duration & Types</h3>
+                    <div class="degree-grid">
+                        <div class="item-tag">2-3 Year Diploma</div>
+                        <div class="item-tag">Polytechnic Diploma</div>
+                        <div class="item-tag">Professional Diploma</div>
+                        <div class="item-tag">Advanced Diploma</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>Career Opportunities</h3>
+                    <div class="career-grid">
+                        <div class="item-tag">Junior Engineer</div>
+                        <div class="item-tag">Technical Officer</div>
+                        <div class="item-tag">Hotel Manager</div>
+                        <div class="item-tag">Design Assistant</div>
+                        <div class="item-tag">IT Support Specialist</div>
+                        <div class="item-tag">Quality Controller</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>Progression Options</h3>
+                    <p>Lateral entry to B.Tech (2nd year), direct employment, or higher diploma programs</p>
+                </div>
+
+                <div class="content-section">
+                    <h3>Skills You'll Develop</h3>
+                    <p>Technical expertise, practical knowledge, industry-specific skills, and professional competencies</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Current active section
+        let currentSection = 'overview';
+
+        // Show detail section
+        function showDetail(stream) {
+            // Hide overview
+            document.getElementById('overview').style.display = 'none';
+            
+            // Show selected detail section
+            document.getElementById(stream + '-detail').classList.add('active');
+            
+            currentSection = stream;
+            updateBreadcrumbs();
+            updateProgressBar();
+            
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Show overview
+        function showOverview() {
+            // Hide all detail sections
+            const detailSections = document.querySelectorAll('.detail-section');
+            detailSections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show overview
+            document.getElementById('overview').style.display = 'block';
+            
+            currentSection = 'overview';
+            updateBreadcrumbs();
+            updateProgressBar();
+            
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Update breadcrumbs
+        function updateBreadcrumbs() {
+            const breadcrumbs = document.getElementById('breadcrumbs');
+            
+            if (currentSection === 'overview') {
+                breadcrumbs.innerHTML = '<span class="breadcrumb-item" onclick="showOverview()">Home</span>';
+            } else {
+                const streamNames = {
+                    'science': 'Science Stream',
+                    'commerce': 'Commerce Stream',
+                    'vocational': 'Vocational Courses',
+                    'diploma': 'Diploma Programs'
+                };
+                
+                breadcrumbs.innerHTML = `
+                    <span class="breadcrumb-item" onclick="showOverview()">Home</span>
+                    <span class="breadcrumb-separator">›</span>
+                    <span class="breadcrumb-item">${streamNames[currentSection]}</span>
+                `;
+            }
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            const progressBar = document.getElementById('progressBar');
+            
+            if (currentSection === 'overview') {
+                progressBar.style.width = '25%';
+            } else {
+                progressBar.style.width = '100%';
+            }
+        }
+
+        // Smooth scroll progress indicator
+        window.addEventListener('scroll', () => {
+            if (currentSection !== 'overview') return;
+            
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = Math.min(scrolled, 25) + '%';
+        });
+
+        // Card hover effects
+        document.querySelectorAll('.stream-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateBreadcrumbs();
+            updateProgressBar();
+        });
+
+        // Handle browser back/forward buttons
+        window.addEventListener('popstate', function(event) {
+            if (event.state && event.state.section) {
+                if (event.state.section === 'overview') {
+                    showOverview();
+                } else {
+                    showDetail(event.state.section);
+                }
+            }
+        });
+
+        // Push state for navigation
+        function pushState(section) {
+            history.pushState({section: section}, '', `#${section}`);
+        }
+
+        // Enhanced show functions with history
+        const originalShowDetail = showDetail;
+        const originalShowOverview = showOverview;
+
+        showDetail = function(stream) {
+            originalShowDetail(stream);
+            pushState(stream);
+        };
+
+        showOverview = function() {
+            originalShowOverview();
+            pushState('overview');
+        };
+    </script>
+    <script src="navbar.js"></script>
+</body>
+</html>

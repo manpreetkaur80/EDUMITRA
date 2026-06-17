@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Your Career Path</title>
+    <link rel="stylesheet" href="quiz.css">
+    <link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+        <!-- Header & Navigation -->
+        <nav class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/128/5935/5935473.png" alt="Edumitra Logo">
+                <span class="logo-text">EDUMITRA</span>
+            </a>
+            <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="quiz.html">Aptitude Quiz</a></li>
+                <li><a href="courses.html">Explore Courses</a></li>
+                <li><a href="colleges.html">Explore Colleges</a></li>
+                <li><a href="reverse.html">Explore Careers</a></li>
+                <li><a href="ai_chatbot.html">AI Recommendation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div id="app">
+        <!-- Loading State -->
+        <div id="loading" class="loading-container">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p>Loading your career assessment...</p>
+            </div>
+        </div>
+
+        <!-- Main Application -->
+        <div id="main-app" class="main-app" style="display: none;">
+            <!-- Header -->
+            <header class="header">
+                <div class="container">
+                    <div class="header-content">
+                        <div class="icon-container">
+                            <svg class="brain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>
+                                <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>
+                                <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/>
+                                <path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/>
+                                <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/>
+                                <path d="M3.477 10.896a4 4 0 0 1 .585-.396"/>
+                                <path d="M19.938 10.5a4 4 0 0 1 .585.396"/>
+                                <path d="M6 18a4 4 0 0 1-1.967-.516"/>
+                                <path d="M19.967 17.484A4 4 0 0 1 18 18"/>
+                            </svg>
+                        </div>
+                        <h1>Discover Your Career Path</h1>
+                        <p>Answer 10 quick questions to find the stream that suits you best. Each question helps us understand your interests and strengths better.</p>
+                    </div>
+                    <div class="decorative-elements">
+                        <div class="decoration decoration-1"></div>
+                        <div class="decoration decoration-2"></div>
+                        <div class="decoration decoration-3"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Question Section -->
+            <div id="question-section" class="question-section">
+                <div class="container">
+                    <!-- Progress Bar -->
+                    <div id="progress-container" class="progress-container">
+                        <div class="progress-info">
+                            <span id="progress-text">Question 1 of 10</span>
+                            <span id="progress-percentage">10% Complete</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="progress-fill" class="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Question Card -->
+                    <div id="question-card" class="question-card">
+                        <div class="question-content">
+                            <h3 id="question-text"></h3>
+                            <div id="question-options" class="question-options"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Section -->
+            <div id="result-section" class="result-section" style="display: none;">
+                <div class="container">
+                    <div id="result-content"></div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="container">
+                    <p>Career guidance made simple • Discover your path today</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="question_Pool.js"></script>
+    <script src="quiz.js"></script>
+    <script src="navbar.js"></script>
+</body>
+</html>

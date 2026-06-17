@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Nearby Government Colleges</title>
+    <style>
+        /* Color palette from coolors.co */
+        :root {
+            --cream: #F4F1DE;
+            --coral: #E07A5F;
+            --navy: #3D405B;
+            --sage: #81B29A;
+            --peach: #F2CC8F;
+        }
+        :root {
+    --color-cream: #F4F1DE;
+    --color-terra-cotta: #E07A5F;
+    --color-dark-blue: #3D405B;
+    --color-sage-green: #81B29A;
+    --color-light-orange: #F2CC8F;
+
+    --text-color-dark: #333;
+    --text-color-light: #fff;
+    --font-family: 'Poppins', Arial, sans-serif;
+}
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--peach) 100%);
+            color: var(--navy);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        /* navbar styles -> navbar.css */
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 0 40px;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--sage) 100%);
+        }
+
+        .header h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 16px;
+        }
+
+        .header p {
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            color: var(--navy);
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 40px 0;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+
+        /* Filter Panel */
+        .filter-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 25px rgba(61, 64, 91, 0.1);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .filter-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--sage);
+            border-radius: 25px;
+            font-size: 16px;
+            color: var(--navy);
+            background: var(--cream);
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--coral);
+            box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.2);
+        }
+
+        .filter-group {
+            margin-bottom: 25px;
+        }
+
+        .filter-group-title {
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 8px;
+        }
+
+        .filter-option:hover {
+            background: var(--cream);
+        }
+
+        .filter-checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--sage);
+            border-radius: 4px;
+            position: relative;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .filter-checkbox.checked {
+            background: var(--sage);
+            border-color: var(--sage);
+        }
+
+        .filter-checkbox.checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* College Results */
+        .college-results {
+            background: transparent;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            background: white;
+            padding: 20px 25px;
+            border-radius: 15px;
+            box-shadow: 0 2px 15px rgba(61, 64, 91, 0.1);
+        }
+
+        .results-count {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .sort-dropdown {
+            padding: 8px 16px;
+            border: 2px solid var(--sage);
+            border-radius: 20px;
+            background: var(--cream);
+            color: var(--navy);
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* College Cards */
+        .colleges-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .college-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 25px rgba(61, 64, 91, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .college-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(61, 64, 91, 0.15);
+        }
+
+        .college-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .college-logo {
+            width: 60px;
+            height: 60px;
+            background: var(--sage);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .college-info {
+            flex: 1;
+        }
+
+        .college-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+
+        .college-location {
+            color: var(--navy);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        .ai-badge {
+            background: linear-gradient(135deg, var(--coral), var(--peach));
+            color: var(--navy);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+
+        .programs-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .program-tag {
+            background: var(--cream);
+            border: 1px solid var(--sage);
+            color: var(--navy);
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .college-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .detail-label {
+            font-size: 0.8rem;
+            color: var(--navy);
+            opacity: 0.7;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            font-size: 0.9rem;
+            color: var(--navy);
+            font-weight: 600;
+        }
+
+        .facilities-list {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .facility-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: var(--navy);
+            opacity: 0.8;
+        }
+
+        .college-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .view-details-btn {
+            background: var(--sage);
+            color: white;
+        }
+
+        .view-details-btn:hover {
+            background: #6da085;
+            transform: translateY(-2px);
+        }
+
+        .apply-btn {
+            background: var(--coral);
+            color: white;
+        }
+
+        .apply-btn:hover {
+            background: #d86b4f;
+            transform: translateY(-2px);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(61, 64, 91, 0.8);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 700px;
+            max-height: 85vh;
+            width: 95%;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--navy);
+            background: var(--cream);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: var(--coral);
+            color: white;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .filter-panel {
+                position: static;
+                order: 2;
+                margin-top: 20px;
+            }
+
+            .college-results {
+                order: 1;
+            }
+
+            .results-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+
+            .college-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .college-details {
+                grid-template-columns: 1fr;
+            }
+
+            .college-actions {
+                flex-direction: column;
+            }
+
+            .ai-badge {
+                position: static;
+                align-self: center;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+        <!-- Header & Navigation -->
+        <nav class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/128/5935/5935473.png" alt="Edumitra Logo">
+                <span class="logo-text">EDUMITRA</span>
+            </a>
+            <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="quiz.html">Aptitude Quiz</a></li>
+                <li><a href="courses.html">Explore Courses</a></li>
+                <li><a href="colleges.html">Explore Colleges</a></li>
+                <li><a href="reverse.html">Explore Careers</a></li>
+                <li><a href="ai_chatbot.html">AI Recommendation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1>🏫 Explore Nearby Government Colleges</h1>
+            <p>Find degree programs, facilities, and career opportunities near you</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="main-content">
+            <!-- Filter Panel -->
+            <aside class="filter-panel">
+                <h3 class="filter-title">🔍 Find Your College</h3>
+
+                <!-- Search -->
+                <input type="text" class="search-input" placeholder="Search by college name or course" id="searchInput" oninput="filterColleges()">
+
+                <!-- Stream Filter -->
+                <div class="filter-group">
+                    <div class="filter-group-title">📚 Stream</div>
+                    <div class="filter-option" onclick="toggleFilter('stream', 'science')">
+                        <div class="filter-checkbox" id="stream-science"></div>
+                        <label class="filter-label">Science</label>
+                    </div>
+                    <div class="filter-option" onclick="toggleFilter('stream', 'commerce')">
+                        <div class="filter-checkbox" id="stream-commerce"></div>
+                        <label class="filter-label">Commerce</label>
+                    </div>
+                    <div class="filter-option" onclick="toggleFilter('stream', 'arts')">
+                        <div class="filter-checkbox" id="stream-arts"></div>
+                        <label class="filter-label">Arts</label>
+                    </div>
+                    <div class="filter-option" onclick="toggleFilter('stream', 'vocational')">
+                        <div class="filter-checkbox" id="stream-vocational"></div>
+                        <label class="filter-label">Vocational</label>
+                    </div>
+                </div>
+
+                <!-- Degree Type Filter -->
+                <div class="filter-group">
+                    <div class="filter-group-title">🎓 Degree Type</div>
+                    <div class="filter-option" onclick="toggleFilter('degree', 'ug')">
+                        <div class="filter-checkbox" id="degree-ug"></div>
+                        <label class="filter-label">Undergraduate</label>
+                    </div>
+                    <div class="filter-option" onclick="toggleFilter('degree', 'diploma')">
+                        <div class="filter-checkbox" id="degree-diploma"></div>
+                        <label class="filter-label">Diploma</label>
+                    </div>
+                </div>
+
+                <!-- Facilities Filter -->
+                <div class="filter-group">
+                    <div class="filter-group-title">🏢 Facilities</div>
+                    <div class="filter-option" onclick="toggleFilter('facility', 'hostel')">
+                        <div class="filter-checkbox" id="facility-hostel"></div>
+                        <label class="filter-label">Hostel</label>
+                    </div>
+                    <div class="filter-option" onclick="toggleFilter('facility', 'library')">
+                        <div class="filter-checkbox" id="facility-library"></div>
+                        <label class="filter-label">Library</label>
+                    </div>
+                    <div class="filter-option" onclick="toggleFilter('facility', 'lab')">
+                        <div class="filter-checkbox" id="facility-lab"></div>
+                        <label class="filter-label">Laboratory</label>
+                    </div>
+                </div>
+
+                <button style="background: var(--coral); color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; width: 100%;" onclick="clearAllFilters()">Clear All Filters</button>
+            </aside>
+
+            <!-- College Results -->
+            <section class="college-results">
+                <!-- Results Header -->
+                <div class="results-header">
+                    <div class="results-count" id="resultsCount">Showing 5 colleges</div>
+                    <select class="sort-dropdown" id="sortDropdown">
+                        <option value="relevance">Sort by Relevance</option>
+                        <option value="distance">Nearest First</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+
+                <!-- Colleges Grid -->
+                <div class="colleges-grid" id="collegesGrid">
+                    <!-- College cards will be populated here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- College Detail Modal -->
+    <div id="collegeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="modalContent">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample college data
+        const collegesData = [
+            {
+                id: 1,
+                name: "Government College Ahmedabad",
+                location: "Ahmedabad, Gujarat",
+                logo: "🏛️",
+                programs: ["B.A", "B.Com", "B.Sc", "BBA"],
+                streams: ["arts", "commerce", "science"],
+                degreeTypes: ["ug"],
+                cutoff: "75%",
+                medium: "English, Gujarati",
+                facilities: ["hostel", "library", "lab"],
+                aiRecommended: true,
+                contact: {
+                    phone: "+91-79-2630-1234",
+                    email: "admission@gcahmedabad.edu.in"
+                },
+                courses: [
+                    { name: "B.A English", duration: "3 years", intake: "120" },
+                    { name: "B.Com", duration: "3 years", intake: "180" },
+                    { name: "B.Sc Physics", duration: "3 years", intake: "60" }
+                ]
+            },
+            {
+                id: 2,
+                name: "Gujarat University",
+                location: "Navrangpura, Ahmedabad",
+                logo: "🎓",
+                programs: ["B.Tech", "B.Sc", "MBA"],
+                streams: ["science", "commerce"],
+                degreeTypes: ["ug"],
+                cutoff: "85%",
+                medium: "English",
+                facilities: ["hostel", "library", "lab"],
+                aiRecommended: false,
+                contact: {
+                    phone: "+91-79-2630-5678",
+                    email: "info@gujaratuniversity.ac.in"
+                },
+                courses: [
+                    { name: "B.Tech Computer", duration: "4 years", intake: "180" },
+                    { name: "B.Sc Chemistry", duration: "3 years", intake: "100" }
+                ]
+            },
+            {
+                id: 3,
+                name: "L.D. Arts College",
+                location: "Navrangpura, Ahmedabad",
+                logo: "🎨",
+                programs: ["B.A", "M.A", "Diploma"],
+                streams: ["arts"],
+                degreeTypes: ["ug", "diploma"],
+                cutoff: "65%",
+                medium: "English, Gujarati",
+                facilities: ["library"],
+                aiRecommended: true,
+                contact: {
+                    phone: "+91-79-2630-9012",
+                    email: "ldarts@gmail.com"
+                },
+                courses: [
+                    { name: "B.A History", duration: "3 years", intake: "100" },
+                    { name: "B.A Psychology", duration: "3 years", intake: "80" }
+                ]
+            },
+            {
+                id: 4,
+                name: "Government Polytechnic",
+                location: "Sabarmati, Ahmedabad",
+                logo: "⚙️",
+                programs: ["Diploma Engineering", "ITI"],
+                streams: ["vocational"],
+                degreeTypes: ["diploma"],
+                cutoff: "60%",
+                medium: "English, Gujarati",
+                facilities: ["hostel", "lab"],
+                aiRecommended: false,
+                contact: {
+                    phone: "+91-79-2630-3456",
+                    email: "govtpoly@gmail.com"
+                },
+                courses: [
+                    { name: "Diploma Mechanical", duration: "3 years", intake: "60" },
+                    { name: "ITI Electrician", duration: "2 years", intake: "40" }
+                ]
+            },
+            {
+                id: 5,
+                name: "Commerce College",
+                location: "Ellis Bridge, Ahmedabad",
+                logo: "💼",
+                programs: ["B.Com", "BBA", "M.Com"],
+                streams: ["commerce"],
+                degreeTypes: ["ug"],
+                cutoff: "70%",
+                medium: "English",
+                facilities: ["library", "lab"],
+                aiRecommended: true,
+                contact: {
+                    phone: "+91-79-2630-7890",
+                    email: "commerce@ahmedabad.edu"
+                },
+                courses: [
+                    { name: "B.Com", duration: "3 years", intake: "200" },
+                    { name: "BBA", duration: "3 years", intake: "120" }
+                ]
+            }
+        ];
+
+        // Filter state
+        let activeFilters = {
+            stream: [],
+            degree: [],
+            facility: []
+        };
+
+        // Initialize the page
+        function initializePage() {
+            displayColleges(collegesData);
+            updateResultsCount(collegesData.length);
+        }
+
+        // Display colleges
+        function displayColleges(colleges) {
+            const collegesGrid = document.getElementById('collegesGrid');
+            collegesGrid.innerHTML = '';
+
+            colleges.forEach(college => {
+                const collegeCard = createCollegeCard(college);
+                collegesGrid.appendChild(collegeCard);
+            });
+        }
+
+        // Create college card
+        function createCollegeCard(college) {
+            const card = document.createElement('div');
+            card.className = 'college-card';
+            
+            const facilitiesIcons = {
+                hostel: '🛏️',
+                library: '📚',
+                lab: '🔬'
+            };
+
+            card.innerHTML = `
+                ${college.aiRecommended ? '<div class="ai-badge">AI Recommended</div>' : ''}
+                
+                <div class="college-header">
+                    <div class="college-logo">${college.logo}</div>
+                    <div class="college-info">
+                        <h3 class="college-name">${college.name}</h3>
+                        <p class="college-location">📍 ${college.location}</p>
+                    </div>
+                </div>
+
+                <div class="programs-list">
+                    ${college.programs.map(program => `<span class="program-tag">${program}</span>`).join('')}
+                </div>
+
+                <div class="college-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Cut-off Marks</span>
+                        <span class="detail-value">${college.cutoff}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Medium</span>
+                        <span class="detail-value">${college.medium}</span>
+                    </div>
+                </div>
+
+                <div class="facilities-list">
+                    ${college.facilities.map(facility => `
+                        <div class="facility-item">
+                            <span class="facility-icon">${facilitiesIcons[facility] || '🏢'}</span>
+                            <span>${facility.charAt(0).toUpperCase() + facility.slice(1)}</span>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="college-actions">
+                    <button class="action-btn view-details-btn" onclick="showCollegeDetails(${college.id})">View Details</button>
+                    <button class="action-btn apply-btn" onclick="applyToCollege(${college.id})">Apply Now</button>
+                </div>
+            `;
+
+            return card;
+        }
+
+        // Toggle filter
+        function toggleFilter(type, value) {
+            const checkbox = document.getElementById(`${type}-${value}`);
+            
+            if (activeFilters[type].includes(value)) {
+                activeFilters[type] = activeFilters[type].filter(item => item !== value);
+                checkbox.classList.remove('checked');
+            } else {
+                activeFilters[type].push(value);
+                checkbox.classList.add('checked');
+            }
+            
+            filterColleges();
+        }
+
+        // Filter colleges
+        function filterColleges() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            let filteredColleges = collegesData.filter(college => {
+                // Search filter
+                const matchesSearch = college.name.toLowerCase().includes(searchTerm) ||
+                                    college.programs.some(program => program.toLowerCase().includes(searchTerm)) ||
+                                    college.location.toLowerCase().includes(searchTerm);
+                
+                // Stream filter
+                const matchesStream = activeFilters.stream.length === 0 ||
+                                    college.streams.some(stream => activeFilters.stream.includes(stream));
+                
+                // Degree type filter
+                const matchesDegree = activeFilters.degree.length === 0 ||
+                                    college.degreeTypes.some(degree => activeFilters.degree.includes(degree));
+                
+                // Facilities filter
+                const matchesFacilities = activeFilters.facility.length === 0 ||
+                                        activeFilters.facility.every(facility => college.facilities.includes(facility));
+                
+                return matchesSearch && matchesStream && matchesDegree && matchesFacilities;
+            });
+
+            displayColleges(filteredColleges);
+            updateResultsCount(filteredColleges.length);
+        }
+
+        // Update results count
+        function updateResultsCount(count) {
+            document.getElementById('resultsCount').textContent = `Showing ${count} colleges`;
+        }
+
+        // Clear all filters
+        function clearAllFilters() {
+            activeFilters = { stream: [], degree: [], facility: [] };
+            
+            // Clear all checkboxes
+            document.querySelectorAll('.filter-checkbox').forEach(checkbox => {
+                checkbox.classList.remove('checked');
+            });
+            
+            // Clear search
+            document.getElementById('searchInput').value = '';
+            
+            // Reset display
+            displayColleges(collegesData);
+            updateResultsCount(collegesData.length);
+        }
+
+        // Show college details
+        function showCollegeDetails(collegeId) {
+            const college = collegesData.find(c => c.id === collegeId);
+            if (!college) return;
+
+            const modalContent = document.getElementById('modalContent');
+            modalContent.innerHTML = `
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <h2 style="color: var(--navy); margin-bottom: 10px;">${college.name}</h2>
+                    <p style="color: var(--navy); opacity: 0.8;">📍 ${college.location}</p>
+                </div>
+
+                <div style="background: var(--cream); padding: 20px; border-radius: 15px; margin-bottom: 20px;">
+                    <h3 style="color: var(--navy); margin-bottom: 15px;">Available Courses</h3>
+                    <div style="display: grid; gap: 12px;">
+                        ${college.courses.map(course => `
+                            <div style="background: white; padding: 15px; border-radius: 10px; border-left: 4px solid var(--sage);">
+                                <div style="font-weight: 600; color: var(--navy); margin-bottom: 5px;">${course.name}</div>
+                                <div style="font-size: 0.85rem; color: var(--navy); opacity: 0.8;">
+                                    Duration: ${course.duration} | Intake: ${course.intake}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div style="background: var(--cream); padding: 20px; border-radius: 15px; margin-bottom: 20px;">
+                    <h3 style="color: var(--navy); margin-bottom: 15px;">Admission Details</h3>
+                    <div style="background: white; padding: 15px; border-radius: 10px;">
+                        <p><strong>Cut-off:</strong> ${college.cutoff}</p>
+                        <p><strong>Medium:</strong> ${college.medium}</p>
+                        <p><strong>Application:</strong> Merit-based admission</p>
+                    </div>
+                </div>
+
+                <div style="background: var(--cream); padding: 20px; border-radius: 15px;">
+                    <h3 style="color: var(--navy); margin-bottom: 15px;">Contact Information</h3>
+                    <div style="display: grid; gap: 15px;">
+                        <div style="background: white; padding: 15px; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 24px; margin-bottom: 10px;">📞</div>
+                            <p>${college.contact.phone}</p>
+                        </div>
+                        <div style="background: white; padding: 15px; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 24px; margin-bottom: 10px;">✉️</div>
+                            <p>${college.contact.email}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('collegeModal').classList.add('active');
+        }
+
+        // Apply to college
+        function applyToCollege(collegeId) {
+            const college = collegesData.find(c => c.id === collegeId);
+            alert(`Application process for ${college.name}:\n\n1. Visit the college website\n2. Fill online application form\n3. Submit required documents\n4. Pay application fee\n\nContact: ${college.contact.phone}`);
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('collegeModal').classList.remove('active');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('collegeModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Initialize page on load
+        document.addEventListener('DOMContentLoaded', initializePage);
+    </script>
+    <script src="navbar.js"></script>
+</body>
+</html>

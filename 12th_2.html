@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Courses & Degrees After Class 12</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="12th_2.css">
+    <link rel="stylesheet" href="navbar.css">
+</head>
+    <!-- Header & Navigation -->
+        <nav class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/128/5935/5935473.png" alt="Edumitra Logo">
+                <span class="logo-text">EDUMITRA</span>
+            </a>
+            <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="quiz.html">Aptitude Quiz</a></li>
+                <li><a href="courses.html">Explore Courses</a></li>
+                <li><a href="colleges.html">Explore Colleges</a></li>
+                <li><a href="reverse.html">Explore Careers</a></li>
+                <li><a href="ai_chatbot.html">AI Recommendation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+<body class="min-h-screen bg-gradient-to-br from-white to-[#f4f1de]/30">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header Section -->
+        <div class="text-center py-8 px-4 bg-gradient-to-br from-[#f4f1de] to-[#f2cc8f] rounded-b-3xl mb-8">
+            <div class="flex items-center justify-center mb-4">
+                <i class="fas fa-graduation-cap text-5xl text-[#3d405b] mr-3"></i>
+            </div>
+            <h1 class="text-[#3d405b] mb-2 text-center text-3xl font-medium">
+                Explore Courses & Degrees After Class 12
+            </h1>
+            <p class="text-[#3d405b]/80 max-w-2xl mx-auto text-lg">
+                Select your stream to view degree options and career paths
+            </p>
+        </div>
+        
+        <!-- Stream Selection -->
+        <div class="flex flex-wrap gap-3 justify-center mb-8 px-4">
+            <button onclick="switchStream('science')" id="science-btn" 
+                class="stream-btn flex items-center gap-2 px-6 py-3 rounded-full transition-all duration-300 bg-[#81b29a] text-[#3d405b] shadow-lg active-scale border-2 border-[#3d405b]/20">
+                <i class="fas fa-microscope w-5 h-5"></i>
+                <span>Science</span>
+            </button>
+            <button onclick="switchStream('commerce')" id="commerce-btn"
+                class="stream-btn flex items-center gap-2 px-6 py-3 rounded-full transition-all duration-300 bg-white text-[#3d405b] hover:shadow-md hover-scale border-2 border-[#3d405b]/10">
+                <i class="fas fa-briefcase w-5 h-5"></i>
+                <span>Commerce</span>
+            </button>
+            <button onclick="switchStream('arts')" id="arts-btn"
+                class="stream-btn flex items-center gap-2 px-6 py-3 rounded-full transition-all duration-300 bg-white text-[#3d405b] hover:shadow-md hover-scale border-2 border-[#3d405b]/10">
+                <i class="fas fa-palette w-5 h-5"></i>
+                <span>Arts</span>
+            </button>
+            <button onclick="switchStream('vocational')" id="vocational-btn"
+                class="stream-btn flex items-center gap-2 px-6 py-3 rounded-full transition-all duration-300 bg-white text-[#3d405b] hover:shadow-md hover-scale border-2 border-[#3d405b]/10">
+                <i class="fas fa-wrench w-5 h-5"></i>
+                <span>Vocational</span>
+            </button>
+        </div>
+        
+        <!-- Stream Content -->
+        <div class="px-4 pb-8">
+            <!-- Science Stream -->
+            <div id="science-content" class="stream-content active">
+                <!-- Control Panel -->
+                <div class="flex justify-center gap-3 mb-6">
+                    <button onclick="startGuided('science')" class="guided-btn flex items-center gap-2 px-4 py-2 bg-[#3d405b] text-white rounded-full transition-all duration-300 hover:bg-[#3d405b]/80">
+                        <i class="fas fa-play w-4 h-4"></i>
+                        <span>Guided Tour</span>
+                    </button>
+                    <button onclick="resetFlow('science')" class="flex items-center gap-2 px-4 py-2 border border-[#3d405b] text-[#3d405b] rounded-full transition-all duration-300 hover:bg-[#3d405b]/10">
+                        <i class="fas fa-undo w-4 h-4"></i>
+                        <span>Reset</span>
+                    </button>
+                </div>
+
+                <!-- Science Flowchart -->
+                <div class="science-flowchart space-y-2">
+                    <!-- Stage 1 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full max-w-sm mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-[#3d405b]/60">Stage 1 of 4</span>
+                                <span class="text-sm text-[#3d405b]/60">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-[#81b29a] rounded-2xl p-6 w-full max-w-sm shadow-lg border-2 border-white/20 flowchart-card stage-card" data-stage="1">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[#3d405b] text-center flex-1">Class 12 (Science)</h3>
+                                <i class="fas fa-info-circle text-[#3d405b]/60"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="card-item" onclick="openModal('pcm')">
+                                    <span>PCM (Physics, Chemistry, Math)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('pcb')">
+                                    <span>PCB (Physics, Chemistry, Biology)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-hard">Hard</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('pcmb')">
+                                    <span>PCMB (All subjects)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-hard">Hard</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center my-6 relative">
+                            <div class="absolute w-1 h-12 bg-gradient-to-b from-[#3d405b]/30 to-[#3d405b]/10 rounded-full"></div>
+                            <i class="fas fa-arrow-down text-3xl text-[#3d405b]/50 z-10 stage-arrow" data-stage="1"></i>
+                        </div>
+                    </div>
+
+                    <!-- Stage 2 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full max-w-sm mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-[#3d405b]/60">Stage 2 of 4</span>
+                                <span class="text-sm text-[#3d405b]/60">33%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 33%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-[#81b29a]/80 rounded-2xl p-6 w-full max-w-sm shadow-lg border-2 border-white/20 flowchart-card stage-card stage-inactive" data-stage="2">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[#3d405b] text-center flex-1">Degree Options</h3>
+                                <i class="fas fa-info-circle text-[#3d405b]/60"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="card-item" onclick="openModal('btech')">
+                                    <span>B.Tech (Engineering)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('mbbs')">
+                                    <span>MBBS (Medical)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-hard">Hard</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('bsc')">
+                                    <span>B.Sc (Pure Sciences)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('bpharm')">
+                                    <span>B.Pharmacy</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('barch')">
+                                    <span>B.Architecture</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center my-6 relative">
+                            <div class="absolute w-1 h-12 bg-gradient-to-b from-[#3d405b]/30 to-[#3d405b]/10 rounded-full"></div>
+                            <i class="fas fa-arrow-down text-3xl text-[#3d405b]/50 z-10 stage-arrow" data-stage="2"></i>
+                        </div>
+                    </div>
+
+                    <!-- Stage 3 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full max-w-sm mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-[#3d405b]/60">Stage 3 of 4</span>
+                                <span class="text-sm text-[#3d405b]/60">67%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 67%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-[#81b29a]/60 rounded-2xl p-6 w-full max-w-sm shadow-lg border-2 border-white/20 flowchart-card stage-card stage-inactive" data-stage="3">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[#3d405b] text-center flex-1">Career Paths</h3>
+                                <i class="fas fa-info-circle text-[#3d405b]/60"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="card-item" onclick="openModal('software-engineer')">
+                                    <span>Software Engineer</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('doctor')">
+                                    <span>Doctor/Surgeon</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('research-scientist')">
+                                    <span>Research Scientist</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('data-scientist')">
+                                    <span>Data Scientist</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('pharmacist')">
+                                    <span>Pharmacist</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('architect')">
+                                    <span>Architect</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center my-6 relative">
+                            <div class="absolute w-1 h-12 bg-gradient-to-b from-[#3d405b]/30 to-[#3d405b]/10 rounded-full"></div>
+                            <i class="fas fa-arrow-down text-3xl text-[#3d405b]/50 z-10 stage-arrow" data-stage="3"></i>
+                        </div>
+                    </div>
+
+                    <!-- Stage 4 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full max-w-sm mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-[#3d405b]/60">Stage 4 of 4</span>
+                                <span class="text-sm text-[#3d405b]/60">100%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-[#81b29a]/40 rounded-2xl p-6 w-full max-w-sm shadow-lg border-2 border-white/20 flowchart-card stage-card stage-inactive" data-stage="4">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[#3d405b] text-center flex-1">Higher Studies</h3>
+                                <i class="fas fa-info-circle text-[#3d405b]/60"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="card-item" onclick="openModal('mtech')">
+                                    <span>M.Tech / MS</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('md')">
+                                    <span>MD / MS (Medical)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-hard">Hard</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('msc-phd')">
+                                    <span>M.Sc / PhD</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-hard">Hard</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('mba-tech')">
+                                    <span>MBA (Technical)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('mpharm')">
+                                    <span>M.Pharmacy</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guided Controls -->
+                <div class="guided-controls" id="science-guided-controls">
+                    <button onclick="nextStage('science')" class="px-8 py-3 bg-[#3d405b] text-white rounded-full text-lg animate-pulse hover:bg-[#3d405b]/80 transition-all">
+                        Continue to Next Stage
+                    </button>
+                </div>
+
+                <!-- Completion Message -->
+                <div class="completion-message bg-[#81b29a]/20" id="science-completion">
+                    <h3 class="text-[#3d405b] mb-2">🎉 Congratulations!</h3>
+                    <p class="text-[#3d405b]/80 mb-4">
+                        You've explored the complete Science stream pathway. Ready to start your journey?
+                    </p>
+                    <button onclick="resetFlow('science')" class="px-6 py-2 bg-[#3d405b] text-white rounded-full hover:bg-[#3d405b]/80 transition-all">
+                        Explore Again
+                    </button>
+                </div>
+            </div>
+
+            <!-- Commerce Stream -->
+            <div id="commerce-content" class="stream-content">
+                <!-- Control Panel -->
+                <div class="flex justify-center gap-3 mb-6">
+                    <button onclick="startGuided('commerce')" class="guided-btn flex items-center gap-2 px-4 py-2 bg-[#3d405b] text-white rounded-full transition-all duration-300 hover:bg-[#3d405b]/80">
+                        <i class="fas fa-play w-4 h-4"></i>
+                        <span>Guided Tour</span>
+                    </button>
+                    <button onclick="resetFlow('commerce')" class="flex items-center gap-2 px-4 py-2 border border-[#3d405b] text-[#3d405b] rounded-full transition-all duration-300 hover:bg-[#3d405b]/10">
+                        <i class="fas fa-undo w-4 h-4"></i>
+                        <span>Reset</span>
+                    </button>
+                </div>
+
+                <!-- Commerce Flowchart -->
+                <div class="commerce-flowchart space-y-2">
+                    <!-- Stage 1 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full max-w-sm mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-[#3d405b]/60">Stage 1 of 4</span>
+                                <span class="text-sm text-[#3d405b]/60">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-[#e07a5f] rounded-2xl p-6 w-full max-w-sm shadow-lg border-2 border-white/20 flowchart-card stage-card" data-stage="1">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[#3d405b] text-center flex-1">Class 12 (Commerce)</h3>
+                                <i class="fas fa-info-circle text-[#3d405b]/60"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="card-item" onclick="openModal('accounts-business')">
+                                    <span>Accounts & Business Studies</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('economics-math')">
+                                    <span>Economics & Mathematics</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('entrepreneurship')">
+                                    <span>Entrepreneurship</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center my-6 relative">
+                            <div class="absolute w-1 h-12 bg-gradient-to-b from-[#3d405b]/30 to-[#3d405b]/10 rounded-full"></div>
+                            <i class="fas fa-arrow-down text-3xl text-[#3d405b]/50 z-10 stage-arrow" data-stage="1"></i>
+                        </div>
+                    </div>
+
+                    <!-- Stage 2 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full max-w-sm mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-[#3d405b]/60">Stage 2 of 4</span>
+                                <span class="text-sm text-[#3d405b]/60">33%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 33%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-[#e07a5f]/80 rounded-2xl p-6 w-full max-w-sm shadow-lg border-2 border-white/20 flowchart-card stage-card stage-inactive" data-stage="2">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[#3d405b] text-center flex-1">Degree Options</h3>
+                                <i class="fas fa-info-circle text-[#3d405b]/60"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="card-item" onclick="openModal('bcom')">
+                                    <span>B.Com (Commerce)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('bba')">
+                                    <span>BBA (Business Administration)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('ca-cs-cma')">
+                                    <span>CA / CS / CMA</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-hard">Hard</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('becon')">
+                                    <span>B.Econ (Economics)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('llb-commerce')">
+                                    <span>LLB (Law)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-hard">Hard</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center my-6 relative">
+                            <div class="absolute w-1 h-12 bg-gradient-to-b from-[#3d405b]/30 to-[#3d405b]/10 rounded-full"></div>
+                            <i class="fas fa-arrow-down text-3xl text-[#3d405b]/50 z-10 stage-arrow" data-stage="2"></i>
+                        </div>
+                    </div>
+
+                    <!-- Stage 3 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full max-w-sm mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-[#3d405b]/60">Stage 3 of 4</span>
+                                <span class="text-sm text-[#3d405b]/60">67%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 67%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-[#e07a5f]/60 rounded-2xl p-6 w-full max-w-sm shadow-lg border-2 border-white/20 flowchart-card stage-card stage-inactive" data-stage="3">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[#3d405b] text-center flex-1">Career Paths</h3>
+                                <i class="fas fa-info-circle text-[#3d405b]/60"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="card-item" onclick="openModal('chartered-accountant')">
+                                    <span>Chartered Accountant</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('business-analyst')">
+                                    <span>Business Analyst</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('financial-advisor')">
+                                    <span>Financial Advisor</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('entrepreneur')">
+                                    <span>Entrepreneur</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('investment-banker')">
+                                    <span>Investment Banker</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('corporate-lawyer')">
+                                    <span>Corporate Lawyer</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center my-6 relative">
+                            <div class="absolute w-1 h-12 bg-gradient-to-b from-[#3d405b]/30 to-[#3d405b]/10 rounded-full"></div>
+                            <i class="fas fa-arrow-down text-3xl text-[#3d405b]/50 z-10 stage-arrow" data-stage="3"></i>
+                        </div>
+                    </div>
+
+                    <!-- Stage 4 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full max-w-sm mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-[#3d405b]/60">Stage 4 of 4</span>
+                                <span class="text-sm text-[#3d405b]/60">100%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-[#e07a5f]/40 rounded-2xl p-6 w-full max-w-sm shadow-lg border-2 border-white/20 flowchart-card stage-card stage-inactive" data-stage="4">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[#3d405b] text-center flex-1">Higher Studies</h3>
+                                <i class="fas fa-info-circle text-[#3d405b]/60"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="card-item" onclick="openModal('mba')">
+                                    <span>MBA (Master of Business)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('mcom')">
+                                    <span>M.Com</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('cfa')">
+                                    <span>CFA (Chartered Financial Analyst)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-hard">Hard</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('llm-commerce')">
+                                    <span>LLM (Master of Law)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('ca-final')">
+                                    <span>CA Final + Specialization</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-hard">Hard</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guided Controls -->
+                <div class="guided-controls" id="commerce-guided-controls">
+                    <button onclick="nextStage('commerce')" class="px-8 py-3 bg-[#3d405b] text-white rounded-full text-lg animate-pulse hover:bg-[#3d405b]/80 transition-all">
+                        Continue to Next Stage
+                    </button>
+                </div>
+
+                <!-- Completion Message -->
+                <div class="completion-message bg-[#e07a5f]/20" id="commerce-completion">
+                    <h3 class="text-[#3d405b] mb-2">🎉 Congratulations!</h3>
+                    <p class="text-[#3d405b]/80 mb-4">
+                        You've explored the complete Commerce stream pathway. Ready to build your business career?
+                    </p>
+                    <button onclick="resetFlow('commerce')" class="px-6 py-2 bg-[#3d405b] text-white rounded-full hover:bg-[#3d405b]/80 transition-all">
+                        Explore Again
+                    </button>
+                </div>
+            </div>
+
+            <!-- Arts Stream -->
+            <div id="arts-content" class="stream-content">
+                <!-- Control Panel -->
+                <div class="flex justify-center gap-3 mb-6">
+                    <button onclick="startGuided('arts')" class="guided-btn flex items-center gap-2 px-4 py-2 bg-[#3d405b] text-white rounded-full transition-all duration-300 hover:bg-[#3d405b]/80">
+                        <i class="fas fa-play w-4 h-4"></i>
+                        <span>Guided Tour</span>
+                    </button>
+                    <button onclick="resetFlow('arts')" class="flex items-center gap-2 px-4 py-2 border border-[#3d405b] text-[#3d405b] rounded-full transition-all duration-300 hover:bg-[#3d405b]/10">
+                        <i class="fas fa-undo w-4 h-4"></i>
+                        <span>Reset</span>
+                    </button>
+                </div>
+
+                <!-- Arts Flowchart -->
+                <div class="arts-flowchart space-y-2">
+                    <!-- Stage 1 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full max-w-sm mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-[#3d405b]/60">Stage 1 of 4</span>
+                                <span class="text-sm text-[#3d405b]/60">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-[#f2cc8f] rounded-2xl p-6 w-full max-w-sm shadow-lg border-2 border-white/20 flowchart-card stage-card" data-stage="1">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[#3d405b] text-center flex-1">Class 12 (Arts/Humanities)</h3>
+                                <i class="fas fa-info-circle text-[#3d405b]/60"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="card-item" onclick="openModal('history-polsci')">
+                                    <span>History & Political Science</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('psychology-sociology')">
+                                    <span>Psychology & Sociology</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('literature-languages')">
+                                    <span>Literature & Languages</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('philosophy-economics')">
+                                    <span>Philosophy & Economics</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center my-6 relative">
+                            <div class="absolute w-1 h-12 bg-gradient-to-b from-[#3d405b]/30 to-[#3d405b]/10 rounded-full"></div>
+                            <i class="fas fa-arrow-down text-3xl text-[#3d405b]/50 z-10 stage-arrow" data-stage="1"></i>
+                        </div>
+                    </div>
+
+                    <!-- Stage 2 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full max-w-sm mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-[#3d405b]/60">Stage 2 of 4</span>
+                                <span class="text-sm text-[#3d405b]/60">33%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 33%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-[#f2cc8f]/80 rounded-2xl p-6 w-full max-w-sm shadow-lg border-2 border-white/20 flowchart-card stage-card stage-inactive" data-stage="2">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[#3d405b] text-center flex-1">Degree Options</h3>
+                                <i class="fas fa-info-circle text-[#3d405b]/60"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="card-item" onclick="openModal('ba-liberal-arts')">
+                                    <span>B.A (Liberal Arts)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('bsw')">
+                                    <span>BSW (Social Work)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('bfa')">
+                                    <span>BFA (Fine Arts)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('llb-arts')">
+                                    <span>LLB (Law)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-hard">Hard</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('bjournalism')">
+                                    <span>B.Journalism</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('bpsychology')">
+                                    <span>B.Psychology</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center my-6 relative">
+                            <div class="absolute w-1 h-12 bg-gradient-to-b from-[#3d405b]/30 to-[#3d405b]/10 rounded-full"></div>
+                            <i class="fas fa-arrow-down text-3xl text-[#3d405b]/50 z-10 stage-arrow" data-stage="2"></i>
+                        </div>
+                    </div>
+
+                    <!-- Stage 3 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full max-w-sm mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-[#3d405b]/60">Stage 3 of 4</span>
+                                <span class="text-sm text-[#3d405b]/60">67%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 67%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-[#f2cc8f]/60 rounded-2xl p-6 w-full max-w-sm shadow-lg border-2 border-white/20 flowchart-card stage-card stage-inactive" data-stage="3">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[#3d405b] text-center flex-1">Career Paths</h3>
+                                <i class="fas fa-info-circle text-[#3d405b]/60"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="card-item" onclick="openModal('lawyer-advocate')">
+                                    <span>Lawyer/Advocate</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('journalist-writer')">
+                                    <span>Journalist/Writer</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('social-worker')">
+                                    <span>Social Worker</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('graphic-designer')">
+                                    <span>Graphic Designer</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('psychologist')">
+                                    <span>Psychologist</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('civil-services-officer')">
+                                    <span>Civil Services Officer</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center my-6 relative">
+                            <div class="absolute w-1 h-12 bg-gradient-to-b from-[#3d405b]/30 to-[#3d405b]/10 rounded-full"></div>
+                            <i class="fas fa-arrow-down text-3xl text-[#3d405b]/50 z-10 stage-arrow" data-stage="3"></i>
+                        </div>
+                    </div>
+
+                    <!-- Stage 4 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full max-w-sm mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-[#3d405b]/60">Stage 4 of 4</span>
+                                <span class="text-sm text-[#3d405b]/60">100%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-[#f2cc8f]/40 rounded-2xl p-6 w-full max-w-sm shadow-lg border-2 border-white/20 flowchart-card stage-card stage-inactive" data-stage="4">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[#3d405b] text-center flex-1">Higher Studies</h3>
+                                <i class="fas fa-info-circle text-[#3d405b]/60"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="card-item" onclick="openModal('ma')">
+                                    <span>M.A (Masters in Arts)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('llm-arts')">
+                                    <span>LLM (Master of Law)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('msw')">
+                                    <span>MSW (Master of Social Work)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('mfa')">
+                                    <span>MFA (Master of Fine Arts)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('upsc-preparation')">
+                                    <span>UPSC Preparation</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-hard">Hard</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guided Controls -->
+                <div class="guided-controls" id="arts-guided-controls">
+                    <button onclick="nextStage('arts')" class="px-8 py-3 bg-[#3d405b] text-white rounded-full text-lg animate-pulse hover:bg-[#3d405b]/80 transition-all">
+                        Continue to Next Stage
+                    </button>
+                </div>
+
+                <!-- Completion Message -->
+                <div class="completion-message bg-[#f2cc8f]/20" id="arts-completion">
+                    <h3 class="text-[#3d405b] mb-2">🎉 Congratulations!</h3>
+                    <p class="text-[#3d405b]/80 mb-4">
+                        You've explored the complete Arts stream pathway. Ready to make a difference in society?
+                    </p>
+                    <button onclick="resetFlow('arts')" class="px-6 py-2 bg-[#3d405b] text-white rounded-full hover:bg-[#3d405b]/80 transition-all">
+                        Explore Again
+                    </button>
+                </div>
+            </div>
+
+            <!-- Vocational Stream -->
+            <div id="vocational-content" class="stream-content">
+                <!-- Control Panel -->
+                <div class="flex justify-center gap-3 mb-6">
+                    <button onclick="startGuided('vocational')" class="guided-btn flex items-center gap-2 px-4 py-2 bg-[#3d405b] text-white rounded-full transition-all duration-300 hover:bg-[#3d405b]/80">
+                        <i class="fas fa-play w-4 h-4"></i>
+                        <span>Guided Tour</span>
+                    </button>
+                    <button onclick="resetFlow('vocational')" class="flex items-center gap-2 px-4 py-2 border border-[#3d405b] text-[#3d405b] rounded-full transition-all duration-300 hover:bg-[#3d405b]/10">
+                        <i class="fas fa-undo w-4 h-4"></i>
+                        <span>Reset</span>
+                    </button>
+                </div>
+
+                <!-- Vocational Flowchart -->
+                <div class="vocational-flowchart space-y-2">
+                    <!-- Stage 1 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full max-w-sm mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-[#3d405b]/60">Stage 1 of 4</span>
+                                <span class="text-sm text-[#3d405b]/60">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-[#f4f1de] rounded-2xl p-6 w-full max-w-sm shadow-lg border-2 border-white/20 flowchart-card stage-card" data-stage="1">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[#3d405b] text-center flex-1">Entry Point</h3>
+                                <i class="fas fa-info-circle text-[#3d405b]/60"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="card-item" onclick="openModal('class12-vocational')">
+                                    <span>Class 12 (Vocational)</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-easy">Easy</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('class10-iti')">
+                                    <span>Class 10 + ITI</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-easy">Easy</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('skill-development')">
+                                    <span>Skill Development Programs</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-easy">Easy</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center my-6 relative">
+                            <div class="absolute w-1 h-12 bg-gradient-to-b from-[#3d405b]/30 to-[#3d405b]/10 rounded-full"></div>
+                            <i class="fas fa-arrow-down text-3xl text-[#3d405b]/50 z-10 stage-arrow" data-stage="1"></i>
+                        </div>
+                    </div>
+
+                    <!-- Stage 2 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full max-w-sm mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-[#3d405b]/60">Stage 2 of 4</span>
+                                <span class="text-sm text-[#3d405b]/60">33%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 33%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-[#f4f1de]/80 rounded-2xl p-6 w-full max-w-sm shadow-lg border-2 border-white/20 flowchart-card stage-card stage-inactive" data-stage="2">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[#3d405b] text-center flex-1">Diploma & Certificate Courses</h3>
+                                <i class="fas fa-info-circle text-[#3d405b]/60"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="card-item" onclick="openModal('diploma-engineering')">
+                                    <span>Diploma in Engineering</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('hotel-management')">
+                                    <span>Hotel Management</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('pharmacy-technician')">
+                                    <span>Pharmacy Technician</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('animation-design')">
+                                    <span>Animation & Design</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('nsdc-skill-programs')">
+                                    <span>NSDC Skill Programs</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-easy">Easy</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center my-6 relative">
+                            <div class="absolute w-1 h-12 bg-gradient-to-b from-[#3d405b]/30 to-[#3d405b]/10 rounded-full"></div>
+                            <i class="fas fa-arrow-down text-3xl text-[#3d405b]/50 z-10 stage-arrow" data-stage="2"></i>
+                        </div>
+                    </div>
+
+                    <!-- Stage 3 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full max-w-sm mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-[#3d405b]/60">Stage 3 of 4</span>
+                                <span class="text-sm text-[#3d405b]/60">67%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 67%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-[#f4f1de]/60 rounded-2xl p-6 w-full max-w-sm shadow-lg border-2 border-white/20 flowchart-card stage-card stage-inactive" data-stage="3">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[#3d405b] text-center flex-1">Career Opportunities</h3>
+                                <i class="fas fa-info-circle text-[#3d405b]/60"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="card-item" onclick="openModal('technical-specialist')">
+                                    <span>Technical Specialist</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('chef-hospitality-manager')">
+                                    <span>Chef/Hospitality Manager</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('pharmacy-assistant')">
+                                    <span>Pharmacy Assistant</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('animator-designer')">
+                                    <span>Animator/Designer</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('skilled-technician')">
+                                    <span>Skilled Technician</span>
+                                    <div class="icon-group">
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center my-6 relative">
+                            <div class="absolute w-1 h-12 bg-gradient-to-b from-[#3d405b]/30 to-[#3d405b]/10 rounded-full"></div>
+                            <i class="fas fa-arrow-down text-3xl text-[#3d405b]/50 z-10 stage-arrow" data-stage="3"></i>
+                        </div>
+                    </div>
+
+                    <!-- Stage 4 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full max-w-sm mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-[#3d405b]/60">Stage 4 of 4</span>
+                                <span class="text-sm text-[#3d405b]/60">100%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-[#f4f1de]/40 rounded-2xl p-6 w-full max-w-sm shadow-lg border-2 border-white/20 flowchart-card stage-card stage-inactive" data-stage="4">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[#3d405b] text-center flex-1">Growth & Advancement</h3>
+                                <i class="fas fa-info-circle text-[#3d405b]/60"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="card-item" onclick="openModal('lateral-entry-btech')">
+                                    <span>Lateral Entry to B.Tech</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('apprenticeships')">
+                                    <span>Apprenticeships</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-easy">Easy</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('government-jobs')">
+                                    <span>Government Jobs</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('start-own-business')">
+                                    <span>Start Own Business</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-item" onclick="openModal('industry-certifications')">
+                                    <span>Industry Certifications</span>
+                                    <div class="icon-group">
+                                        <span class="badge badge-medium">Medium</span>
+                                        <i class="fas fa-external-link-alt w-4 h-4"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guided Controls -->
+                <div class="guided-controls" id="vocational-guided-controls">
+                    <button onclick="nextStage('vocational')" class="px-8 py-3 bg-[#3d405b] text-white rounded-full text-lg animate-pulse hover:bg-[#3d405b]/80 transition-all">
+                        Continue to Next Stage
+                    </button>
+                </div>
+
+                <!-- Completion Message -->
+                <div class="completion-message bg-[#f4f1de]/20" id="vocational-completion">
+                    <h3 class="text-[#3d405b] mb-2">🎉 Congratulations!</h3>
+                    <p class="text-[#3d405b]/80 mb-4">
+                        You've explored the complete Vocational stream pathway. Ready to build practical skills?
+                    </p>
+                    <button onclick="resetFlow('vocational')" class="px-6 py-2 bg-[#3d405b] text-white rounded-full hover:bg-[#3d405b]/80 transition-all">
+                        Explore Again
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="text-center py-8 px-4 text-[#3d405b]/60">
+            <p>💡 Click on cards and items to explore detailed information. Use the guided tour for a step-by-step experience!</p>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modal-body">
+                <!-- Modal content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="12th_2.js"></script>
+    <script src="navbar.js"></script>
+</body>
+</html>
